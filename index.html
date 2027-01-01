@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>وصّل CRM</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f4ff;color:#17172e;overflow-x:hidden}
 .bg-shapes span{position:fixed;pointer-events:none;z-index:0;opacity:.5}
@@ -14,11 +14,10 @@ body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f4ff;color:#1717
 .bg-shapes .c{width:0;height:0;border-left:55px solid transparent;border-right:55px solid transparent;border-bottom:95px solid #fff0bd;top:42%;left:2%;animation:spinFloat 13s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(7deg)}}
 @keyframes spinFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-30px) rotate(10deg)}}
-header{position:sticky;top:0;z-index:10;background:rgba(246,244,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid #e4defc;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:rgba(246,244,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #e4defc;padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:30px;font-weight:bold}.logo span{color:#6c4cf1}
-nav a{color:#17172e;text-decoration:none;margin:0 9px;transition:.25s}nav a:hover{color:#6c4cf1}
+nav a{color:#17172e;text-decoration:none;margin:0 9px;transition:.25s}
 .btn{position:relative;overflow:hidden;display:inline-block;background:#6c4cf1;color:#fff;border:0;padding:12px 21px;border-radius:14px;text-decoration:none;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 10px 22px rgba(108,76,241,.28);transition:transform .22s,box-shadow .22s,background .22s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(108,76,241,.34)}
 .btn:active{transform:scale(.94)}
 .btn.light{background:#fff;color:#17172e;border:1px solid #ddd6fb;box-shadow:none}
 .btn.green{background:#00a86b;box-shadow:0 10px 22px rgba(0,168,107,.28)}
@@ -27,7 +26,7 @@ nav a{color:#17172e;text-decoration:none;margin:0 9px;transition:.25s}nav a:hove
 @keyframes ripple{to{transform:scale(4);opacity:0}}
 .click-dot{position:fixed;width:16px;height:16px;border:3px solid #6c4cf1;border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);animation:clickPop .5s ease-out forwards}
 @keyframes clickPop{to{width:54px;height:54px;opacity:0}}
-main{position:relative;z-index:1;width:min(1140px,92%);margin:auto}
+main{position:relative;z-index:1;width:min(1280px,94%);margin:auto}
 .hero{position:relative;overflow:hidden;background:#17172e;color:#fff;border-radius:34px;margin-top:26px;padding:52px 6%;display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center;box-shadow:0 26px 55px rgba(23,23,46,.25)}
 .hero:before{content:"";position:absolute;width:420px;height:420px;border:70px solid rgba(108,76,241,.35);border-radius:50%;left:-150px;top:-190px;animation:float 10s ease-in-out infinite}
 .hero:after{content:"";position:absolute;width:180px;height:180px;background:#ffc531;border-radius:42% 58% 63% 37%;right:38%;bottom:-105px;opacity:.9;animation:float 8s ease-in-out infinite reverse}
@@ -44,13 +43,14 @@ main{position:relative;z-index:1;width:min(1140px,92%);margin:auto}
 h2{text-align:center;font-size:33px;margin:46px 0 8px}
 .sub{text-align:center;color:#66617f;margin:0 0 18px}
 .center{text-align:center}
-.plans,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}
-.card,.box{background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:25px;box-shadow:0 12px 30px rgba(50,38,110,.07);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 22px 42px rgba(50,38,110,.14)}
+.plans,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card,.box{position:relative;background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:25px;box-shadow:0 12px 30px rgba(50,38,110,.07);transition:transform .3s,box-shadow .3s,outline .2s}
 .card{text-align:center}
-.card.featured{background:#6c4cf1;color:#fff;transform:scale(1.035)}
-.card.featured:hover{transform:scale(1.035) translateY(-8px)}
+.card.featured{background:#6c4cf1;color:#fff}
 .card.featured ul{color:#eeeaff}.card.featured .btn{background:#fff;color:#6c4cf1}
+.card.selected{outline:4px solid #00a86b;box-shadow:0 22px 44px rgba(0,168,107,.25)}
+.card.featured.selected{outline-color:#ffc531}
+.card.selected:after{content:"✓ مختارة";position:absolute;top:14px;left:14px;background:#00a86b;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:bold;animation:pop .35s ease both}
 .price{font-size:41px;font-weight:bold;margin:13px 0}.price small{font-size:15px;opacity:.7}
 .pop{animation:pop .45s ease}
 @keyframes pop{0%{transform:scale(.82);opacity:.3}60%{transform:scale(1.09)}100%{transform:scale(1)}}
@@ -64,7 +64,6 @@ ul{list-style:none;padding:0;line-height:2.05;color:#55516e}
 .switch input:checked+span:before{transform:translateX(-28px)}
 .hidden{display:none!important}
 .pay label{display:inline-block;background:#f6f4ff;border:1px solid #ddd6fb;border-radius:13px;padding:11px 15px;margin:5px;cursor:pointer;transition:.25s}
-.pay label:hover{transform:translateY(-3px);border-color:#6c4cf1}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid #ddd6fb;border-radius:14px;font-family:inherit;font-size:16px;background:#fff;transition:.25s}
 input:focus,select:focus,textarea:focus{outline:0;border-color:#6c4cf1;box-shadow:0 0 0 4px rgba(108,76,241,.14)}
 input[type=checkbox],input[type=radio]{width:auto;accent-color:#6c4cf1}
@@ -73,39 +72,57 @@ input[type=checkbox],input[type=radio]{width:auto;accent-color:#6c4cf1}
 .bubble.ai{background:#dcf6ea;margin-right:auto}
 .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;color:#fff;background:#777}
 .wa{background:#00a86b}.ms{background:#3567e8}.ig{background:#c24d8f}.cm{background:#e08a00}
-.icon{width:58px;height:58px;margin:0 auto 12px;display:grid;place-items:center;font-size:27px;border-radius:19px;background:#eee9ff;animation:float 6s ease-in-out infinite}
+.icon{width:62px;height:62px;margin:0 auto 12px;display:grid;place-items:center;font-size:29px;border-radius:20px;background:#eee9ff;animation:float 6s ease-in-out infinite}
 .grid .card:nth-child(2) .icon{background:#dcf6ea}.grid .card:nth-child(3) .icon{background:#ffe3ef}
 .grid .card:nth-child(4) .icon{background:#fff0bd}.grid .card:nth-child(5) .icon{background:#ffe3d9}
 .grid .card:nth-child(6) .icon{background:#dff1ff}.grid .card:nth-child(7) .icon{background:#e7dcff}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal.show{opacity:1;transform:none}
-.app{position:relative;z-index:1;display:grid;grid-template-columns:218px 1fr;gap:18px;width:min(1240px,96%);margin:18px auto}
-.side{background:#17172e;border-radius:24px;padding:16px;height:fit-content;box-shadow:0 18px 38px rgba(23,23,46,.22)}
-.side button{display:block;width:100%;text-align:right;background:transparent;color:#fff;border:0;padding:13px;border-radius:13px;font-family:inherit;font-size:16px;cursor:pointer;transition:.25s}
-.side button:hover{transform:translateX(-5px);background:rgba(255,255,255,.09)}
+.api-box{position:relative;overflow:hidden;background:#17172e;color:#fff;border-radius:32px;padding:38px 5%;margin-top:20px;box-shadow:0 24px 50px rgba(23,23,46,.24)}
+.api-box:before{content:"";position:absolute;width:330px;height:330px;border:56px solid rgba(0,168,107,.35);border-radius:50%;left:-120px;top:-160px;animation:float 10s ease-in-out infinite}
+.api-box>*{position:relative;z-index:1}
+.api-box p{color:#d9d6f5;line-height:1.9;font-size:17px}
+.api-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:22px 0}
+.api-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px;text-align:center;transition:.3s}
+.api-step b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;background:#ffc531;color:#17172e;border-radius:50%;font-size:20px}
+.support-float{position:fixed;bottom:20px;left:20px;z-index:40;background:#00a86b;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 16px 34px rgba(0,168,107,.4);animation:phoneFloat 4s ease-in-out infinite}
+#appView{min-height:100vh}
+.trial-badge{background:#fff0bd;border:1px solid #f2d06b;border-radius:999px;padding:8px 15px;font-weight:bold}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:262px 1fr;gap:18px;width:100%;margin:0;padding:18px;align-items:start}
+.side{position:sticky;top:86px;min-height:calc(100vh - 110px);background:#17172e;border-radius:24px;padding:18px;box-shadow:0 18px 38px rgba(23,23,46,.22)}
+.side button{display:block;width:100%;text-align:right;background:transparent;color:#fff;border:0;padding:15px;border-radius:13px;font-family:inherit;font-size:17px;cursor:pointer;transition:.25s;margin:3px 0}
 .side button.active{background:#6c4cf1;transform:translateX(-5px)}
-.panel{background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:23px;box-shadow:0 14px 34px rgba(50,38,110,.08);animation:panelIn .38s ease both}
+.panel{background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:28px;min-height:calc(100vh - 110px);box-shadow:0 14px 34px rgba(50,38,110,.08);animation:panelIn .38s ease both}
 @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.inbox{display:grid;grid-template-columns:318px 1fr;gap:17px}
-.conv{display:block;width:100%;text-align:right;background:#fbfaff;border:1.5px solid #e6e0fd;border-radius:16px;padding:13px;margin:8px 0;cursor:pointer;font-family:inherit;transition:.25s}
-.conv:hover{transform:translateX(-4px)}
+.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:14px 0 20px}
+.mini{background:#f6f4ff;border:1px solid #e6e0fd;border-radius:17px;padding:16px;text-align:center}
+.mini b{font-size:26px;display:block;color:#6c4cf1}
+.inbox{display:grid;grid-template-columns:385px 1fr;gap:19px}
+.conv{display:block;width:100%;text-align:right;background:#fbfaff;border:1.5px solid #e6e0fd;border-radius:16px;padding:14px;margin:8px 0;cursor:pointer;font-family:inherit;transition:.25s;font-size:16px}
 .conv.active{border-color:#6c4cf1;background:#f0ebff}
 .conv small{color:#777;display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filters button{margin:3px}
-.chatbox{border:1.5px solid #e6e0fd;border-radius:18px;padding:16px;min-height:330px;background:#fbfaff}
+.chatbox{border:1.5px solid #e6e0fd;border-radius:18px;padding:17px;min-height:52vh;background:#fbfaff}
 .sendrow{display:flex;gap:8px}.sendrow input{flex:1}
-table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #eee9ff;text-align:right}
-tbody tr{transition:.2s}tbody tr:hover{background:#f6f4ff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips button{background:#eee9ff;border:1px solid #ddd6fb;border-radius:999px;padding:8px 14px;font-family:inherit;cursor:pointer;transition:.22s}
+.chips button:active{transform:scale(.93)}
+.ai-toggle{display:inline-block;background:#dcf6ea;border:1px solid #9fe3c2;border-radius:13px;padding:10px 15px;margin:12px 0;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid #eee9ff;text-align:right}
+tbody tr{transition:.2s}
 .tablewrap{overflow-x:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.stat{border-radius:19px;padding:20px;text-align:center;background:#eee9ff;transition:.3s}
-.stat:hover{transform:translateY(-6px) rotate(-1deg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{border-radius:19px;padding:22px;text-align:center;background:#eee9ff;transition:.3s}
 .stat:nth-child(2){background:#dcf6ea}.stat:nth-child(3){background:#fff0bd}.stat:nth-child(4){background:#ffe3ef}
-.stat b{font-size:32px;display:block}
+.stat b{font-size:34px;display:block}
 .bar{height:15px;background:#eee9ff;border-radius:99px;overflow:hidden;margin:7px 0 15px}
 .bar i{display:block;height:100%;background:#6c4cf1;border-radius:99px;animation:grow 1.1s ease both}
 @keyframes grow{from{width:0}}
+.connect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.connect-grid .card{padding:34px 24px}
+.connect-grid .icon{width:78px;height:78px;font-size:38px;border-radius:25px}
+.status{display:inline-block;background:#fff0bd;color:#7a5a00;border-radius:999px;padding:6px 14px;font-weight:bold;margin:8px 0 16px}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(18,17,38,.68);backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}
 .video-box{width:min(560px,100%);background:#fff;border-radius:28px;padding:22px;animation:videoPop .4s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 30px 70px rgba(0,0,0,.35)}
 @keyframes videoPop{from{opacity:0;transform:scale(.82) translateY(30px)}to{opacity:1;transform:none}}
@@ -121,11 +138,31 @@ tbody tr{transition:.2s}tbody tr:hover{background:#f6f4ff}
 .progress i{display:block;height:100%;width:0;background:#00a86b;border-radius:99px}
 @keyframes progress{from{width:0}to{width:100%}}
 .close{float:left;background:#f1efff;border:0;width:38px;height:38px;border-radius:50%;font-size:19px;cursor:pointer;transition:.25s}
-.close:hover{transform:rotate(90deg) scale(1.08)}
+.lock-box{text-align:center}
+.lock-icon{font-size:64px;animation:phoneFloat 3s ease-in-out infinite}
 #toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#17172e;color:#fff;padding:13px 21px;border-radius:14px;z-index:60;animation:toastIn .35s ease both;box-shadow:0 16px 34px rgba(0,0,0,.25)}
 @keyframes toastIn{from{opacity:0;transform:translate(50%,24px)}to{opacity:1;transform:translate(50%,0)}}
 footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
-@media(max-width:820px){.hero,.app,.inbox{grid-template-columns:1fr}.side{display:flex;overflow-x:auto}.side button{white-space:nowrap;width:auto}nav{display:none}.card.featured{transform:none}}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(108,76,241,.34)}
+  .card:hover{transform:translateY(-8px);box-shadow:0 22px 42px rgba(50,38,110,.14)}
+  nav a:hover{color:#6c4cf1}
+  .conv:hover{transform:translateX(-4px)}
+  .side button:hover{transform:translateX(-5px);background:rgba(255,255,255,.09)}
+  .stat:hover,.api-step:hover{transform:translateY(-6px)}
+  .pay label:hover{transform:translateY(-3px);border-color:#6c4cf1}
+  tbody tr:hover{background:#f6f4ff}
+  .close:hover{transform:rotate(90deg) scale(1.08)}
+}
+@media(max-width:820px){
+  .hero,.app,.inbox{grid-template-columns:1fr}
+  .app{padding:12px}
+  .side{position:static;min-height:auto;display:flex;overflow-x:auto}
+  .side button{white-space:nowrap;width:auto}
+  .panel{min-height:auto;padding:20px}
+  .chatbox{min-height:320px}
+  nav{display:none}
+}
 </style>
 </head>
 <body>
@@ -134,7 +171,7 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
 <div id="siteView">
 <header>
   <div class="logo">وصّ<span>ل</span></div>
-  <nav><a href="#plans">الباقات</a><a href="#features">المميزات</a><a href="#trial">التجربة</a></nav>
+  <nav><a href="#plans">الباقات</a><a href="#features">المميزات</a><a href="#connectSection">الربط والـ API</a><a href="#trial">التجربة</a></nav>
   <div>
     <button class="btn light small" onclick="enterApp()">دخول</button>
     <a class="btn small" href="#trial">ابدأ مجاناً</a>
@@ -167,22 +204,22 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
   </div></div>
 
   <h2 id="plans">الباقات</h2>
-  <p class="sub">اختر وادفع بالطريقة اللي تريحك</p>
+  <p class="sub">دوس على الباقة هتتعلم، وادفع بالطريقة اللي تريحك</p>
   <div class="center"><button class="btn light small" onclick="openVideo('plans')">▶ شرح الباقات والدفع</button></div>
   <div class="toggle">شهري
     <label class="switch"><input type="checkbox" id="yearly" onchange="updatePrices()"><span></span></label>
     سنوي، شهرين مجاناً
   </div>
   <section class="plans">
-    <div class="card reveal"><h3>الأساسية</h3><div class="price"><span id="price1">499</span> <small>جنيه / <span class="per">شهر</span></small></div>
+    <div class="card reveal" id="plan1" onclick="selectCard('plan1')"><h3>الأساسية</h3><div class="price"><span id="price1">499</span> <small>جنيه / <span class="per">شهر</span></small></div>
       <ul><li>قناة واحدة</li><li>ردود ذكية</li><li>عملاء وطلبات</li><li>تقارير بسيطة</li></ul>
-      <button class="btn" onclick="choosePlan('الأساسية',499,4990)">اشترك</button></div>
-    <div class="card featured reveal"><h3>الاحترافية</h3><div class="price"><span id="price2">999</span> <small>جنيه / <span class="per">شهر</span></small></div>
+      <button class="btn" onclick="choosePlan('الأساسية',499,4990,'plan1')">اشترك</button></div>
+    <div class="card featured reveal" id="plan2" onclick="selectCard('plan2')"><h3>الاحترافية</h3><div class="price"><span id="price2">999</span> <small>جنيه / <span class="per">شهر</span></small></div>
       <ul><li>كل القنوات</li><li>رد على التعليقات</li><li>حملات وطلبات</li><li>تقارير كاملة</li></ul>
-      <button class="btn" onclick="choosePlan('الاحترافية',999,9990)">اشترك</button></div>
-    <div class="card reveal"><h3>الشركات</h3><div class="price"><span id="price3">1999</span> <small>جنيه / <span class="per">شهر</span></small></div>
+      <button class="btn" onclick="choosePlan('الاحترافية',999,9990,'plan2')">اشترك</button></div>
+    <div class="card reveal" id="plan3" onclick="selectCard('plan3')"><h3>الشركات</h3><div class="price"><span id="price3">1999</span> <small>جنيه / <span class="per">شهر</span></small></div>
       <ul><li>كل المميزات</li><li>فريق كامل</li><li>أدمن وصلاحيات</li><li>دعم أولوية</li></ul>
-      <button class="btn" onclick="choosePlan('الشركات',1999,19990)">اشترك</button></div>
+      <button class="btn" onclick="choosePlan('الشركات',1999,19990,'plan3')">اشترك</button></div>
   </section>
 
   <section id="pay" class="box pay hidden" style="margin-top:20px">
@@ -214,17 +251,31 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
     <div class="card reveal"><div class="icon">📊</div><h3>التقارير</h3><p>مبيعات وردود وتحويل.</p><button class="btn light small" onclick="openVideo('reports')">▶ الشرح</button></div>
   </section>
 
-  <h2>الربط سهل</h2>
-  <p class="sub">كل قناة ليها شرحها</p>
-  <section class="grid">
-    <div class="card reveal"><div class="icon">🟢</div><h3>واتساب</h3><p>اربط رقم شغلك.</p><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🔵</div><h3>ماسنجر</h3><p>اربط صفحة فيسبوك.</p><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🟣</div><h3>انستجرام</h3><p>اربط حساب الشغل.</p><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">✨</div><h3>عرّفه نشاطك</h3><p>أسعارك وخدماتك ومواعيدك.</p><button class="btn light small" onclick="openVideo('settings')">▶ الشرح</button></div>
+  <h2 id="connectSection">الربط والـ API</h2>
+  <p class="sub">مكان الربط لوحده، والدعم بيظبطهولك</p>
+  <section class="api-box reveal">
+    <h3 style="font-size:27px;margin-top:0">عايز تربط حساباتك وتفعّل الـ API؟</h3>
+    <p>الـ API هو اللي بيخلي وصّل يستقبل رسايل واتساب وماسنجر وانستجرام رسمياً من ميتا ويرد عليها. تفعيله بيحتاج موافقة حسابك، فمش هتدخل أي أكواد بنفسك. كلم الدعم واحنا نربطلك كل حاجة.</p>
+    <div class="api-steps">
+      <div class="api-step"><b>1</b>كلم الدعم على واتساب</div>
+      <div class="api-step"><b>2</b>ابعت رقمك وصفحتك وحسابك</div>
+      <div class="api-step"><b>3</b>وافق على الربط من ميتا</div>
+      <div class="api-step"><b>4</b>الـ API يتفعل والرد يشتغل</div>
+    </div>
+    <div class="actions">
+      <button class="btn green" onclick="supportLink('عام')">💬 كلم الدعم عشان تحصل على الـ API</button>
+      <button class="btn light" onclick="openVideo('connect')">▶ شرح الربط بالفيديو</button>
+    </div>
+  </section>
+  <section class="grid" style="margin-top:18px">
+    <div class="card reveal"><div class="icon">🟢</div><h3>واتساب</h3><p>ربط رقم شغلك بالـ API.</p><button class="btn green small" onclick="supportLink('واتساب')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
+    <div class="card reveal"><div class="icon">🔵</div><h3>ماسنجر</h3><p>ربط صفحة فيسبوك بالـ API.</p><button class="btn green small" onclick="supportLink('ماسنجر')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
+    <div class="card reveal"><div class="icon">🟣</div><h3>انستجرام</h3><p>ربط حساب الشغل بالـ API.</p><button class="btn green small" onclick="supportLink('انستجرام')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
+    <div class="card reveal"><div class="icon">🗨️</div><h3>التعليقات</h3><p>رد تلقائي على التعليقات.</p><button class="btn green small" onclick="supportLink('التعليقات')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
   </section>
 
   <h2 id="trial">جرّب 7 أيام مجاناً</h2>
-  <p class="sub">التجربة تدخلك اللوحة على طول، من غير واتساب</p>
+  <p class="sub">التجربة تدخلك اللوحة على طول، وبعد 7 أيام تقفل لحد ما تشترك</p>
   <section class="box reveal">
     <button type="button" class="btn light small" onclick="openVideo('trial')">▶ شرح التجربة</button>
     <form onsubmit="return trial(event)">
@@ -250,7 +301,11 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
 <div id="appView" class="hidden">
   <header>
     <div class="logo">وصّ<span>ل</span> <small id="appBiz" style="font-size:15px"></small></div>
-    <button class="btn light small" onclick="exitApp()">رجوع للموقع</button>
+    <span class="trial-badge" id="trialBadge">وضع العرض</span>
+    <div>
+      <button class="btn green small" onclick="supportLink('عام')">💬 الدعم</button>
+      <button class="btn light small" onclick="exitApp()">رجوع للموقع</button>
+    </div>
   </header>
   <div class="app">
     <aside class="side">
@@ -260,7 +315,7 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
       <button onclick="showTab('orders',this)">🧾 الطلبات</button>
       <button onclick="showTab('campaigns',this)">📣 الحملات</button>
       <button onclick="showTab('reports',this)">📊 التقارير</button>
-      <button onclick="showTab('connect',this)">🔗 الربط</button>
+      <button onclick="showTab('connect',this)">🔗 الربط والـ API</button>
       <button onclick="showTab('settings',this)">⚙️ الإعدادات</button>
       <button onclick="showTab('admin',this)">🛡️ الأدمن</button>
     </aside>
@@ -268,6 +323,12 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
     <div>
       <section id="panel-inbox" class="panel">
         <div class="panel-head"><h3>المحادثات</h3><button class="btn light small" onclick="openVideo('inbox')">▶ شرح بالفيديو</button></div>
+        <div class="mini-stats">
+          <div class="mini"><b id="miniConvs">0</b>محادثة</div>
+          <div class="mini"><b>128</b>رد ذكي</div>
+          <div class="mini"><b>12</b>طلب جديد</div>
+          <div class="mini"><b>8 ثواني</b>متوسط الرد</div>
+        </div>
         <div class="inbox">
           <div>
             <input id="searchConv" placeholder="دور على عميل" oninput="renderConvs()">
@@ -282,7 +343,13 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
           <div>
             <h4 id="chatHead"></h4>
             <div id="chatBox" class="chatbox"></div>
-            <label><input type="checkbox" id="autoReply" checked> الرد التلقائي شغال</label>
+            <label class="ai-toggle"><input type="checkbox" id="autoReply" checked> ⚡ الرد التلقائي شغال</label>
+            <div class="chips">
+              <button onclick="quickReply('الأسعار تبدأ من 499 جنيه، أبعتلك الباقات؟')">الأسعار</button>
+              <button onclick="quickReply('التوصيل متاح النهارده، ابعت عنوانك')">التوصيل</button>
+              <button onclick="quickReply('الحجز متاح، تحب الساعة كام؟')">الحجز</button>
+              <button onclick="quickReply('الدفع متاح انستاباي وكاش وتحويل وكارت')">الدفع</button>
+            </div>
             <div class="sendrow">
               <input id="msgInput" placeholder="اكتب ردك" onkeydown="if(event.key==='Enter')sendMsg()">
               <button class="btn" onclick="sendMsg()">ابعت</button>
@@ -348,14 +415,14 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
       </section>
 
       <section id="panel-connect" class="panel hidden">
-        <div class="panel-head"><h3>اربط قنواتك</h3><button class="btn light small" onclick="openVideo('connect')">▶ شرح بالفيديو</button></div>
-        <div class="grid">
-          <div class="card"><div class="icon">🟢</div><h3>واتساب</h3><button class="btn" id="conn-WhatsApp" onclick="toggleConn('WhatsApp')"></button><br><br><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🔵</div><h3>ماسنجر</h3><button class="btn" id="conn-Messenger" onclick="toggleConn('Messenger')"></button><br><br><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🟣</div><h3>انستجرام</h3><button class="btn" id="conn-Instagram" onclick="toggleConn('Instagram')"></button><br><br><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🗨️</div><h3>التعليقات</h3><button class="btn" id="conn-Comments" onclick="toggleConn('Comments')"></button><br><br><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
+        <div class="panel-head"><h3>الربط والـ API</h3><button class="btn light small" onclick="openVideo('connect')">▶ شرح بالفيديو</button></div>
+        <p>الربط الحقيقي بيتم عن طريق الدعم من حسابات ميتا الرسمية، مش زرار وهمي. دوس اطلب الربط والدعم هيكمل معاك لحد ما الـ API يتفعل.</p>
+        <div class="connect-grid">
+          <div class="card"><div class="icon">🟢</div><h3>واتساب</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('واتساب')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
+          <div class="card"><div class="icon">🔵</div><h3>ماسنجر</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('ماسنجر')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
+          <div class="card"><div class="icon">🟣</div><h3>انستجرام</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('انستجرام')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
+          <div class="card"><div class="icon">🗨️</div><h3>التعليقات</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('التعليقات')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
         </div>
-        <p>الربط الحقيقي بيتم من حسابات ميتا الرسمية وقت التفعيل.</p>
       </section>
 
       <section id="panel-settings" class="panel hidden">
@@ -373,10 +440,14 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
         <div class="panel-head"><h3>الأدمن، طلبات التجربة والاشتراك</h3><button class="btn light small" onclick="openVideo('admin')">▶ شرح بالفيديو</button></div>
         <div class="tablewrap"><table><thead><tr><th>النوع</th><th>الاسم</th><th>الرقم</th><th>التفاصيل</th></tr></thead><tbody id="leadRows"></tbody></table></div>
         <p>البيانات دي محفوظة على الجهاز ده للتجربة، والحفظ المركزي محتاج سيرفر وقت التفعيل.</p>
+        <button class="btn light small" onclick="simulateExpire()">جرّب قفل انتهاء التجربة</button>
+        <button class="btn light small" onclick="resetTrial()">إعادة التجربة للاختبار</button>
       </section>
     </div>
   </div>
 </div>
+
+<button class="support-float" onclick="supportLink('عام')">💬 الدعم</button>
 
 <div id="videoModal" class="modal hidden" onclick="if(event.target===this)closeVideo()">
   <div class="video-box">
@@ -393,19 +464,53 @@ footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
   </div>
 </div>
 
+<div id="lockScreen" class="modal hidden">
+  <div class="video-box lock-box">
+    <div class="lock-icon">🔒</div>
+    <h3>انتهت تجربتك المجانية</h3>
+    <p>عدت 7 أيام. اشترك دلوقتي عشان اللوحة تفتح وتكمل شغلك.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn green" onclick="goSubscribe()">اشترك دلوقتي</button>
+      <button class="btn light" onclick="supportLink('عام')">كلم الدعم</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="hidden"></div>
 
 <script>
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.remove('hidden');setTimeout(()=>x.classList.add('hidden'),2400)}
-function enterApp(){document.getElementById('siteView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');window.scrollTo(0,0)}
+function supportLink(channel){
+  const text=channel==='عام'?'أهلا، محتاج دعم في وصّل CRM وعايز أعرف إزاي أحصل على الـ API وأربط حساباتي':'أهلا، عايز أربط '+channel+' وأفعّل الـ API في وصّل CRM';
+  window.open('https://wa.me/201287024899?text='+encodeURIComponent(text),'_blank');
+}
+const TRIAL_MS=7*24*60*60*1000;
+function trialExpired(){const s=load('wassal_trial_start',null);return !!s&&Date.now()-s>TRIAL_MS}
+function updateTrialBadge(){
+  const s=load('wassal_trial_start',null),b=document.getElementById('trialBadge');if(!b)return;
+  if(!s){b.textContent='وضع العرض';return}
+  const left=Math.ceil((s+TRIAL_MS-Date.now())/(24*60*60*1000));
+  b.textContent=left>0?'باقي '+left+' يوم من التجربة':'انتهت التجربة';
+}
+function showLock(){document.getElementById('lockScreen').classList.remove('hidden');updateTrialBadge()}
+function closeLock(){document.getElementById('lockScreen').classList.add('hidden')}
+function goSubscribe(){closeLock();exitApp();setTimeout(()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'}),80)}
+function simulateExpire(){save('wassal_trial_start',Date.now()-8*24*60*60*1000);showLock()}
+function resetTrial(){try{localStorage.removeItem('wassal_trial_start')}catch(e){}closeLock();updateTrialBadge();toast('اتصفرت التجربة للاختبار')}
+function enterApp(){
+  if(trialExpired()){showLock();return}
+  document.getElementById('siteView').classList.add('hidden');
+  document.getElementById('appView').classList.remove('hidden');
+  updateTrialBadge();window.scrollTo(0,0);
+}
 function exitApp(){document.getElementById('appView').classList.add('hidden');document.getElementById('siteView').classList.remove('hidden');window.scrollTo(0,0)}
 function showTab(tab,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));document.getElementById('panel-'+tab).classList.remove('hidden');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 
 const VIDEOS={
- plans:{title:'شرح الباقات والدفع',steps:['اختار شهري أو سنوي','دوس اشترك على باقتك','اختار طريقة الدفع','هيتحول واتساب يكمل معاك'],scene:['💳 الباقة الاحترافية 999 جنيه','شهري ولا سنوي؟','الدفع: انستاباي أو كاش أو كارت','تمام، أكمل على واتساب ✅']},
- trial:{title:'شرح التجربة المجانية',steps:['اكتب اسمك ورقمك','اختار نشاطك وقنواتك','دوس ابدأ التجربة','هتدخل اللوحة على طول'],scene:['✍️ الاسم ورقم الواتساب','نشاطك: مطعم، متجر، عيادة','القنوات: واتساب وانستجرام','أهلا بيك في اللوحة 🎉']},
+ plans:{title:'شرح الباقات والدفع',steps:['دوس على الباقة هتتعلم','اختار شهري أو سنوي','اختار طريقة الدفع','هيتحول واتساب يكمل معاك'],scene:['💳 الباقة الاحترافية 999 جنيه','✓ اتعلمت الباقة','الدفع: انستاباي أو كاش أو كارت','تمام، أكمل على واتساب ✅']},
+ trial:{title:'شرح التجربة المجانية',steps:['اكتب اسمك ورقمك','اختار نشاطك وقنواتك','هتدخل اللوحة على طول','بعد 7 أيام تقفل لحد ما تشترك'],scene:['✍️ الاسم ورقم الواتساب','نشاطك: مطعم، متجر، عيادة','أهلا بيك في اللوحة 🎉','🔒 انتهت التجربة، اشترك']},
  inbox:{title:'شرح الصندوق الموحد',steps:['كل الرسايل في مكان واحد','فلتر حسب القناة','دوس على العميل','رد من نفس الشاشة'],scene:['🟢 واتساب: عايز أعرف السعر','🔵 ماسنجر: في توصيل؟','🟣 انستجرام: متاح بكره؟','كلهم قدامك في شاشة واحدة']},
  ai:{title:'شرح الرد الذكي',steps:['العميل يبعت رسالته','الذكاء يفهم قصده','يرد في ثواني لوحده','وانت تقدر تتدخل أي وقت'],scene:['العميل: بكام التوصيل؟','⚡ الذكاء فهم السؤال','الرد: ابعت منطقتك وأحسبهولك','اترد في 8 ثواني ✅']},
  comments:{title:'شرح التعليقات',steps:['تعليقاتك كلها هنا','دوس رد ذكي','هيترد على التعليق','أو اخفي اللي مش عاجبك'],scene:['🗨️ تعليق: السعر كام؟','دوس رد ذكي','الرد اتبعت على التعليق ✅','تعليق مزعج؟ اخفيه']},
@@ -413,10 +518,10 @@ const VIDEOS={
  orders:{title:'شرح الطلبات',steps:['ضيف الطلب واسم العميل','اكتب الإجمالي','غير الحالة وانت شغال','من جديد لحد تم'],scene:['🧾 طلب جديد #103','الإجمالي 999 جنيه','الحالة: بيتجهز','الحالة: تم ✅']},
  campaigns:{title:'شرح الحملات',steps:['اكتب اسم الحملة','اختار القناة والعدد','اكتب رسالة العرض','ابعت وشوف النتيجة'],scene:['📣 عرض نهاية الأسبوع','واتساب لعدد 100 عميل','خصم 20% النهارده بس','اتفتحت 72، ردود 18']},
  reports:{title:'شرح التقارير',steps:['شوف محادثاتك وعملائك','طلباتك ومبيعاتك','أنهي قناة شغالة أكتر','سرعة الرد والتحويل'],scene:['📊 مبيعات: 1498 جنيه','واتساب الأقوى 72%','متوسط الرد 8 ثواني','التحويل لطلبات 24%']},
- connect:{title:'شرح الربط',steps:['اختار القناة','دوس اربط دلوقتي','وافق من حسابك الرسمي','القناة بقت متصلة'],scene:['🔗 واتساب، ماسنجر، انستجرام','دوس اربط دلوقتي','وافق من حساب ميتا الرسمي','متصل ✅']},
- whatsapp:{title:'شرح ربط واتساب',steps:['دوس اربط واتساب','ادخل برقم شغلك','وافق على الربط الرسمي','رسايل واتساب هتوصلك هنا'],scene:['🟢 ربط واتساب','رقم شغلك','موافقة رسمية','رسايلك بقت في اللوحة ✅']},
- messenger:{title:'شرح ربط ماسنجر',steps:['دوس اربط ماسنجر','اختار صفحة فيسبوك','وافق على الربط الرسمي','رسايل الصفحة هتوصلك هنا'],scene:['🔵 ربط ماسنجر','اختار صفحتك','موافقة رسمية','رسايل الصفحة في اللوحة ✅']},
- instagram:{title:'شرح ربط انستجرام',steps:['دوس اربط انستجرام','اختار حساب الشغل','وافق على الربط الرسمي','الرسايل والتعليقات هنا'],scene:['🟣 ربط انستجرام','حساب الشغل','موافقة رسمية','رسايل وتعليقات في اللوحة ✅']},
+ connect:{title:'شرح الربط والـ API',steps:['كلم الدعم على واتساب','ابعت رقمك وصفحتك وحسابك','وافق على الربط من ميتا','الـ API يتفعل والرد يشتغل'],scene:['💬 كلم الدعم عشان الـ API','ابعت بيانات حساباتك','موافقة رسمية من ميتا','الـ API اتفعل ✅']},
+ whatsapp:{title:'شرح ربط واتساب',steps:['دوس كلم الدعم للربط','ابعت رقم شغلك','وافق على الربط الرسمي','رسايل واتساب هتوصلك هنا'],scene:['🟢 ربط واتساب بالـ API','رقم شغلك للدعم','موافقة رسمية من ميتا','رسايلك بقت في اللوحة ✅']},
+ messenger:{title:'شرح ربط ماسنجر',steps:['دوس كلم الدعم للربط','ابعت صفحة فيسبوك','وافق على الربط الرسمي','رسايل الصفحة هتوصلك هنا'],scene:['🔵 ربط ماسنجر بالـ API','صفحتك للدعم','موافقة رسمية من ميتا','رسايل الصفحة في اللوحة ✅']},
+ instagram:{title:'شرح ربط انستجرام',steps:['دوس كلم الدعم للربط','ابعت حساب الشغل','وافق على الربط الرسمي','الرسايل والتعليقات هنا'],scene:['🟣 ربط انستجرام بالـ API','حساب الشغل للدعم','موافقة رسمية من ميتا','رسايل وتعليقات في اللوحة ✅']},
  settings:{title:'شرح الإعدادات',steps:['اكتب اسم نشاطك','اختار أسلوب الرد','اكتب رسالة الترحيب','احفظ وخلاص'],scene:['⚙️ اسم نشاطك','الأسلوب: ودود','أهلا بيك، تحت أمرك','اتحفظت ✅']},
  admin:{title:'شرح الأدمن',steps:['طلبات التجربة هنا','طلبات الاشتراك هنا','شوف الاسم والرقم','وتفاصيل كل طلب'],scene:['🛡️ طلب تجربة جديد','طلب اشتراك احترافية','الاسم والرقم والتفاصيل','تابعهم من هنا']}
 };
@@ -436,6 +541,10 @@ function openVideo(key){
 function closeVideo(){document.getElementById('videoModal').classList.add('hidden');clearInterval(videoTimer)}
 
 let planName='',planPrice='',planPeriod='شهر';
+function selectCard(id){
+  document.querySelectorAll('.plans .card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById(id).classList.add('selected');
+}
 function updatePrices(){
   const y=document.getElementById('yearly').checked;
   const p=y?[4990,9990,19990]:[499,999,1999];
@@ -445,10 +554,11 @@ function updatePrices(){
   document.querySelectorAll('.per').forEach(x=>x.textContent=y?'سنة':'شهر');
   document.querySelectorAll('.price').forEach(x=>{x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});
 }
-function choosePlan(name,monthly,yearly){
+function choosePlan(name,monthly,yearly,cardId){
+  selectCard(cardId);
   const y=document.getElementById('yearly').checked;
   planName=name;planPrice=y?yearly:monthly;planPeriod=y?'سنة':'شهر';
-  document.getElementById('chosen').textContent='اخترت باقة '+name+'، '+planPrice+' جنيه / '+planPeriod;
+  document.getElementById('chosen').textContent='✓ اخترت باقة '+name+'، '+planPrice+' جنيه / '+planPeriod;
   const box=document.getElementById('pay');box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});
 }
 let leads=load('wassal_leads',[]);
@@ -464,10 +574,12 @@ function payWhats(e){
 }
 function trial(e){
   e.preventDefault();
+  if(trialExpired()){showLock();return false}
+  if(!load('wassal_trial_start',null))save('wassal_trial_start',Date.now());
   const name=document.getElementById('tName').value,phone=document.getElementById('tPhone').value,job=document.getElementById('tJob').value;
   const channels=[...document.querySelectorAll('input[name="tch"]:checked')].map(x=>x.value).join('، ');
   addLead('تجربة',name,phone,job+'، '+channels);
-  enterApp();toast('بدأت تجربتك، أهلا بيك في وصّل');
+  enterApp();toast('بدأت تجربتك 7 أيام، أهلا بيك في وصّل');
   return false;
 }
 
@@ -506,6 +618,7 @@ function sendMsg(){
   const input=document.getElementById('msgInput'),text=input.value.trim();if(!text)return;
   current().msgs.push({from:'me',text:text});input.value='';renderChat();renderConvs();
 }
+function quickReply(text){current().msgs.push({from:'me',text:text});renderChat();renderConvs()}
 function suggest(){
   const msgs=current().msgs.filter(m=>m.from==='them');
   document.getElementById('msgInput').value=replyFor(msgs.length?msgs[msgs.length-1].text:'');
@@ -567,10 +680,6 @@ function sendCampaign(e){
   toast('الحملة اتبعتت');return false;
 }
 
-let conn=load('wassal_conn',{WhatsApp:true,Messenger:false,Instagram:false,Comments:true});
-function renderConn(){Object.keys(conn).forEach(k=>{const b=document.getElementById('conn-'+k);b.textContent=conn[k]?'متصل، افصل':'اربط دلوقتي';b.className='btn '+(conn[k]?'light':'')})}
-function toggleConn(k){conn[k]=!conn[k];save('wassal_conn',conn);renderConn();toast(conn[k]?'اتربطت القناة':'اتفصلت القناة')}
-
 function saveSettings(e){
   e.preventDefault();
   const s={biz:document.getElementById('bizName').value,tone:document.getElementById('tone').value,welcome:document.getElementById('welcome').value,hours:document.getElementById('hours').value};
@@ -587,6 +696,7 @@ function renderLeads(){
 }
 function updateStats(){
   document.getElementById('statConvs').textContent=convs.length;
+  document.getElementById('miniConvs').textContent=convs.length;
   document.getElementById('statCustomers').textContent=customers.length;
   document.getElementById('statOrders').textContent=orders.length;
   document.getElementById('statSales').textContent=orders.reduce((a,o)=>a+Number(o.total||0),0);
@@ -610,7 +720,7 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-updatePrices();renderConvs();renderChat();renderComments();renderCustomers();renderOrders();renderConn();renderLeads();loadSettings();updateStats();
+updatePrices();renderConvs();renderChat();renderComments();renderCustomers();renderOrders();renderLeads();loadSettings();updateStats();updateTrialBadge();
 </script>
 </body>
 </html>
