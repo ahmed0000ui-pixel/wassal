@@ -6,141 +6,463 @@
 <title>وصّل CRM</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f1e7;color:#20201d}
-header{position:sticky;top:0;background:#f6f1e7;border-bottom:1px solid #ddd2bd;padding:14px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:bold}
-.logo span{color:#128c4a}
-.btn{display:inline-block;background:#128c4a;color:#fff;border:0;padding:13px 22px;border-radius:12px;text-decoration:none;font-size:16px;cursor:pointer;font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f1e7;background-image:radial-gradient(#ded2ba 1px,transparent 1px);background-size:22px 22px;color:#20201d}
+header{position:sticky;top:0;z-index:5;background:#f6f1e7;border-bottom:1px solid #ddd2bd;padding:13px 6%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:29px;font-weight:bold}.logo span{color:#128c4a}
+nav a{color:#20201d;text-decoration:none;margin:0 9px}
+.btn{display:inline-block;background:#128c4a;color:#fff;border:0;padding:12px 21px;border-radius:12px;text-decoration:none;font-size:16px;cursor:pointer;font-family:inherit}
 .btn.light{background:#fff;color:#20201d;border:1px solid #cfc4aa}
-main{width:min(1100px,92%);margin:auto}
-.hero{text-align:center;padding:54px 0 28px}
-.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.25;margin:0 0 14px}
-.hero p{font-size:19px;color:#5b574c;margin:0 0 24px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-h2{text-align:center;font-size:32px;margin:44px 0 20px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #ddd2bd;border-radius:18px;padding:26px;text-align:center}
+.btn.small{padding:8px 13px;font-size:14px}
+main{width:min(1120px,92%);margin:auto}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:48px 0 24px;animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin:0 0 14px}
+.hero p{font-size:19px;color:#5b574c;line-height:1.8}
+.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
+.phone{background:#fff;border:1px solid #ddd2bd;border-radius:24px;padding:20px;box-shadow:0 14px 34px rgba(60,50,25,.12)}
+h2{text-align:center;font-size:32px;margin:42px 0 18px}
+.plans,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}
+.card,.box{background:#fff;border:1px solid #ddd2bd;border-radius:18px;padding:24px}
+.card{text-align:center;animation:up .7s ease both}
 .card.featured{border:2px solid #128c4a}
-.price{font-size:38px;font-weight:bold;margin:14px 0}
-.price small{font-size:15px;color:#777}
-ul{list-style:none;padding:0;line-height:2.1;color:#4c4941}
-.pay,.box{background:#fff;border:1px solid #ddd2bd;border-radius:18px;padding:26px;margin:24px 0}
-.hidden{display:none}
-.pay label{display:inline-block;background:#f6f1e7;border:1px solid #ddd2bd;border-radius:12px;padding:12px 16px;margin:6px;cursor:pointer}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #cfc4aa;border-radius:12px;font-family:inherit;font-size:16px}
-.chips{text-align:center;margin-bottom:16px}
-.chips span{background:#20201d;color:#fff;border-radius:999px;padding:8px 14px;margin:4px;display:inline-block}
-.bubble{background:#f1eadb;border-radius:16px;padding:14px 16px;margin:10px 0;max-width:78%}
+.price{font-size:39px;font-weight:bold;margin:13px 0}.price small{font-size:15px;color:#777}
+ul{list-style:none;padding:0;line-height:2.05;color:#4c4941}
+.toggle{text-align:center;margin-bottom:16px;font-size:17px}
+.hidden{display:none!important}
+.pay label{display:inline-block;background:#f6f1e7;border:1px solid #ddd2bd;border-radius:12px;padding:11px 15px;margin:5px;cursor:pointer}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #cfc4aa;border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
+input[type=checkbox],input[type=radio]{width:auto}
+.bubble{background:#f1eadb;border-radius:16px;padding:13px 15px;margin:9px 0;max-width:80%;line-height:1.7}
+.bubble.me{background:#e7e2d4;margin-right:auto}
 .bubble.ai{background:#dff2e5;margin-right:auto}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;color:#fff;background:#777}
+.wa{background:#128c4a}.ms{background:#3567b8}.ig{background:#a34d78}.cm{background:#8a6d2f}
+.app{display:grid;grid-template-columns:215px 1fr;gap:18px;width:min(1220px,96%);margin:18px auto}
+.side{background:#20201d;border-radius:18px;padding:16px;height:fit-content}
+.side button{display:block;width:100%;text-align:right;background:transparent;color:#fff;border:0;padding:13px;border-radius:11px;font-family:inherit;font-size:16px;cursor:pointer}
+.side button.active{background:#128c4a}
+.panel{background:#fff;border:1px solid #ddd2bd;border-radius:18px;padding:22px}
+.inbox{display:grid;grid-template-columns:315px 1fr;gap:17px}
+.conv{display:block;width:100%;text-align:right;background:#fbf8f1;border:1px solid #e2d8c2;border-radius:14px;padding:13px;margin:8px 0;cursor:pointer;font-family:inherit}
+.conv.active{border-color:#128c4a;background:#eef7f0}
+.conv small{color:#777;display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters button{margin:3px}
+.chatbox{border:1px solid #e2d8c2;border-radius:16px;padding:16px;min-height:330px;background:#fbf8f1}
+.sendrow{display:flex;gap:8px}.sendrow input{flex:1}
+table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #eee3cb;text-align:right}
+.tablewrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{background:#fbf8f1;border:1px solid #e2d8c2;border-radius:16px;padding:19px;text-align:center}
+.stat b{font-size:31px;display:block}
+.bar{height:14px;background:#eee3cb;border-radius:99px;overflow:hidden;margin:7px 0 15px}
+.bar i{display:block;height:100%;background:#128c4a}
+#toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#20201d;color:#fff;padding:13px 20px;border-radius:12px;z-index:20}
 footer{text-align:center;padding:34px;color:#777}
+@media(max-width:820px){.hero,.app,.inbox{grid-template-columns:1fr}.side{display:flex;overflow-x:auto}.side button{white-space:nowrap;width:auto}nav{display:none}}
 </style>
 </head>
 <body>
+
+<div id="siteView">
 <header>
   <div class="logo">وصّ<span>ل</span></div>
-  <a class="btn" href="#trial">تجربة مجانية</a>
+  <nav><a href="#plans">الباقات</a><a href="#features">المميزات</a><a href="#trial">التجربة</a></nav>
+  <div>
+    <button class="btn light small" onclick="enterApp()">دخول</button>
+    <a class="btn small" href="#trial">ابدأ مجاناً</a>
+  </div>
 </header>
 
 <main>
   <section class="hero">
-    <h1>كل رسايل عملائك<br>في مكان واحد</h1>
-    <p>واتساب وماسنجر وانستجرام، والرد بيطلع لوحده.</p>
-    <div class="actions">
-      <a class="btn" href="#trial">ابدأ 7 أيام مجاناً</a>
-      <a class="btn light" href="#plans">شوف الباقات</a>
+    <div>
+      <h1>كل رسايل عملائك<br>في مكان واحد</h1>
+      <p>واتساب وماسنجر وانستجرام والتعليقات، والذكاء بيرد لوحده وانت تتابع بس.</p>
+      <div class="actions">
+        <a class="btn" href="#trial">ابدأ 7 أيام مجاناً</a>
+        <button class="btn light" onclick="enterApp()">شوف لوحة التحكم</button>
+      </div>
+    </div>
+    <div class="phone">
+      <span class="badge wa">واتساب</span>
+      <div class="bubble">أهلا، عايز أعرف الأسعار والتوصيل</div>
+      <div class="bubble ai">أهلا بيك. ابعت منطقتك وأقولك السعر والتوصيل على طول.</div>
+      <span class="badge ig">انستجرام</span>
+      <div class="bubble">لسه متاح الحجز بكره؟</div>
+      <div class="bubble ai">متاح. تحب الساعة كام؟</div>
     </div>
   </section>
 
   <h2 id="plans">الباقات</h2>
+  <div class="toggle">
+    شهري
+    <input type="checkbox" id="yearly" onchange="updatePrices()">
+    سنوي، شهرين مجاناً
+  </div>
   <section class="plans">
-    <div class="card">
-      <h3>الأساسية</h3>
-      <div class="price">499 <small>جنيه / شهر</small></div>
-      <ul><li>قناة واحدة</li><li>ردود ذكية</li><li>تقارير بسيطة</li></ul>
-      <button class="btn" onclick="choose('الأساسية','499')">اشترك</button>
-    </div>
-    <div class="card featured">
-      <h3>الاحترافية</h3>
-      <div class="price">999 <small>جنيه / شهر</small></div>
-      <ul><li>كل القنوات</li><li>رد على التعليقات</li><li>طلبات وحملات</li></ul>
-      <button class="btn" onclick="choose('الاحترافية','999')">اشترك</button>
-    </div>
-    <div class="card">
-      <h3>الشركات</h3>
-      <div class="price">1999 <small>جنيه / شهر</small></div>
-      <ul><li>كل المميزات</li><li>فريق كامل</li><li>دعم أولوية</li></ul>
-      <button class="btn" onclick="choose('الشركات','1999')">اشترك</button>
-    </div>
+    <div class="card"><h3>الأساسية</h3><div class="price"><span id="price1">499</span> <small>جنيه / <span class="per">شهر</span></small></div>
+      <ul><li>قناة واحدة</li><li>ردود ذكية</li><li>عملاء وطلبات</li><li>تقارير بسيطة</li></ul>
+      <button class="btn" onclick="choosePlan('الأساسية',499,4990)">اشترك</button></div>
+    <div class="card featured"><h3>الاحترافية</h3><div class="price"><span id="price2">999</span> <small>جنيه / <span class="per">شهر</span></small></div>
+      <ul><li>كل القنوات</li><li>رد على التعليقات</li><li>حملات وطلبات</li><li>تقارير كاملة</li></ul>
+      <button class="btn" onclick="choosePlan('الاحترافية',999,9990)">اشترك</button></div>
+    <div class="card"><h3>الشركات</h3><div class="price"><span id="price3">1999</span> <small>جنيه / <span class="per">شهر</span></small></div>
+      <ul><li>كل المميزات</li><li>فريق كامل</li><li>أدمن وصلاحيات</li><li>دعم أولوية</li></ul>
+      <button class="btn" onclick="choosePlan('الشركات',1999,19990)">اشترك</button></div>
   </section>
 
-  <section id="pay" class="pay hidden">
+  <section id="pay" class="box pay hidden" style="margin-top:20px">
     <h3 id="chosen"></h3>
-    <p>اختر طريقة الدفع:</p>
-    <label><input type="radio" name="pay" value="انستاباي"> انستاباي</label>
-    <label><input type="radio" name="pay" value="فودافون كاش"> فودافون كاش</label>
-    <label><input type="radio" name="pay" value="تحويل بنكي"> تحويل بنكي</label>
-    <label><input type="radio" name="pay" value="كارت"> كارت</label>
-    <br><br>
-    <button class="btn" onclick="payWhats()">أكمل على واتساب</button>
-  </section>
-
-  <h2 id="trial">جرّب مجاناً</h2>
-  <section class="box">
-    <form onsubmit="return trial(event)">
-      <input id="name" placeholder="اسمك" required>
-      <input id="phone" placeholder="رقم الواتساب" required>
-      <input id="job" placeholder="نشاطك إيه؟ مطعم، متجر، عيادة..." required>
-      <button class="btn" type="submit">ابدأ التجربة</button>
+    <form onsubmit="return payWhats(event)">
+      <input id="payName" placeholder="اسمك" required>
+      <input id="payPhone" placeholder="رقم الواتساب" required>
+      <p>اختر طريقة الدفع:</p>
+      <label><input type="radio" name="paym" value="انستاباي" required> انستاباي</label>
+      <label><input type="radio" name="paym" value="فودافون كاش"> فودافون كاش</label>
+      <label><input type="radio" name="paym" value="أورانج كاش"> أورانج كاش</label>
+      <label><input type="radio" name="paym" value="اتصالات كاش"> اتصالات كاش</label>
+      <label><input type="radio" name="paym" value="فوري"> فوري</label>
+      <label><input type="radio" name="paym" value="تحويل بنكي"> تحويل بنكي</label>
+      <label><input type="radio" name="paym" value="كارت"> كارت</label>
+      <br><br><button class="btn" type="submit">أكمل على واتساب</button>
     </form>
   </section>
 
-  <h2>شوف الرد بنفسك</h2>
+  <h2 id="features">كل حاجة في مكان واحد</h2>
+  <section class="grid">
+    <div class="card"><h3>صندوق موحد</h3><p>كل المحادثات قدامك.</p></div>
+    <div class="card"><h3>رد تلقائي</h3><p>بيرد في ثواني، طول اليوم.</p></div>
+    <div class="card"><h3>التعليقات</h3><p>رد وإخفاء من نفس المكان.</p></div>
+    <div class="card"><h3>العملاء</h3><p>بياناتهم وطلباتهم محفوظة.</p></div>
+    <div class="card"><h3>الحملات</h3><p>ابعت عرضك لعملائك.</p></div>
+    <div class="card"><h3>التقارير</h3><p>مبيعات وردود وتحويل.</p></div>
+  </section>
+
+  <h2>الربط سهل</h2>
+  <section class="grid">
+    <div class="card"><h3>1. اربط حساباتك</h3><p>واتساب وماسنجر وانستجرام.</p></div>
+    <div class="card"><h3>2. عرّفه نشاطك</h3><p>أسعارك وخدماتك ومواعيدك.</p></div>
+    <div class="card"><h3>3. سيبه يرد</h3><p>وانت تابع الطلبات بس.</p></div>
+  </section>
+
+  <h2 id="trial">جرّب 7 أيام مجاناً</h2>
   <section class="box">
-    <div class="chips"><span>واتساب</span><span>ماسنجر</span><span>انستجرام</span></div>
-    <div id="chat">
-      <div class="bubble">أهلا، عايز أعرف الأسعار والتوصيل</div>
-      <div class="bubble ai">أهلا بيك. ابعتلي منطقتك وأقولك السعر والتوصيل على طول.</div>
-    </div>
-    <button class="btn light" onclick="demo()">جرّب رد تاني</button>
+    <form onsubmit="return trial(event)">
+      <input id="tName" placeholder="اسمك" required>
+      <input id="tPhone" placeholder="رقم الواتساب" required>
+      <select id="tJob" required>
+        <option value="">نشاطك إيه؟</option><option>مطعم</option><option>متجر</option>
+        <option>عيادة</option><option>صالون</option><option>عقارات</option><option>أخرى</option>
+      </select>
+      <p>
+        <label><input type="checkbox" name="tch" value="واتساب" checked> واتساب</label>
+        <label><input type="checkbox" name="tch" value="ماسنجر"> ماسنجر</label>
+        <label><input type="checkbox" name="tch" value="انستجرام"> انستجرام</label>
+        <label><input type="checkbox" name="tch" value="تعليقات"> تعليقات</label>
+      </p>
+      <button class="btn" type="submit">ابدأ التجربة وادخل اللوحة</button>
+    </form>
   </section>
 </main>
-
 <footer>وصّل CRM</footer>
+</div>
+
+<div id="appView" class="hidden">
+  <header>
+    <div class="logo">وصّ<span>ل</span> <small id="appBiz" style="font-size:15px"></small></div>
+    <button class="btn light small" onclick="exitApp()">رجوع للموقع</button>
+  </header>
+  <div class="app">
+    <aside class="side">
+      <button class="active" onclick="showTab('inbox',this)">المحادثات</button>
+      <button onclick="showTab('comments',this)">التعليقات</button>
+      <button onclick="showTab('customers',this)">العملاء</button>
+      <button onclick="showTab('orders',this)">الطلبات</button>
+      <button onclick="showTab('campaigns',this)">الحملات</button>
+      <button onclick="showTab('reports',this)">التقارير</button>
+      <button onclick="showTab('connect',this)">الربط</button>
+      <button onclick="showTab('settings',this)">الإعدادات</button>
+      <button onclick="showTab('admin',this)">الأدمن</button>
+    </aside>
+
+    <div>
+      <section id="panel-inbox" class="panel">
+        <h3>المحادثات</h3>
+        <div class="inbox">
+          <div>
+            <input id="searchConv" placeholder="دور على عميل" oninput="renderConvs()">
+            <div class="filters">
+              <button class="btn light small" onclick="setFilter('الكل')">الكل</button>
+              <button class="btn light small" onclick="setFilter('واتساب')">واتساب</button>
+              <button class="btn light small" onclick="setFilter('ماسنجر')">ماسنجر</button>
+              <button class="btn light small" onclick="setFilter('انستجرام')">انستجرام</button>
+            </div>
+            <div id="convList"></div>
+          </div>
+          <div>
+            <h4 id="chatHead"></h4>
+            <div id="chatBox" class="chatbox"></div>
+            <label><input type="checkbox" id="autoReply" checked> الرد التلقائي شغال</label>
+            <div class="sendrow">
+              <input id="msgInput" placeholder="اكتب ردك" onkeydown="if(event.key==='Enter')sendMsg()">
+              <button class="btn" onclick="sendMsg()">ابعت</button>
+            </div>
+            <button class="btn light small" onclick="suggest()">اقترح رد ذكي</button>
+            <button class="btn light small" onclick="simulate()">رسالة عميل جديدة</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-comments" class="panel hidden"><h3>التعليقات</h3><div id="commentList"></div></section>
+
+      <section id="panel-customers" class="panel hidden">
+        <h3>العملاء</h3>
+        <form onsubmit="return addCustomer(event)">
+          <input id="cName" placeholder="الاسم" required>
+          <input id="cPhone" placeholder="الرقم" required>
+          <select id="cChannel"><option>واتساب</option><option>ماسنجر</option><option>انستجرام</option></select>
+          <button class="btn">ضيف عميل</button>
+        </form>
+        <div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الرقم</th><th>القناة</th><th>الحالة</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+      </section>
+
+      <section id="panel-orders" class="panel hidden">
+        <h3>الطلبات</h3>
+        <form onsubmit="return addOrder(event)">
+          <input id="oCustomer" placeholder="اسم العميل" required>
+          <input id="oItem" placeholder="الطلب" required>
+          <input id="oTotal" type="number" placeholder="الإجمالي" required>
+          <button class="btn">ضيف طلب</button>
+        </form>
+        <div class="tablewrap"><table><thead><tr><th>رقم</th><th>العميل</th><th>الطلب</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+      </section>
+
+      <section id="panel-campaigns" class="panel hidden">
+        <h3>حملة جديدة</h3>
+        <form onsubmit="return sendCampaign(event)">
+          <input id="campTitle" placeholder="اسم الحملة" required>
+          <select id="campChannel"><option>واتساب</option><option>ماسنجر</option><option>انستجرام</option></select>
+          <input id="campAudience" type="number" value="100" min="1" required>
+          <textarea id="campMsg" placeholder="رسالة العرض" required></textarea>
+          <button class="btn">ابعت الحملة</button>
+        </form>
+        <div id="campResult" class="box hidden" style="margin-top:16px"></div>
+      </section>
+
+      <section id="panel-reports" class="panel hidden">
+        <h3>التقارير</h3>
+        <div class="stats">
+          <div class="stat"><b id="statConvs">0</b>محادثة</div>
+          <div class="stat"><b id="statCustomers">0</b>عميل</div>
+          <div class="stat"><b id="statOrders">0</b>طلب</div>
+          <div class="stat"><b id="statSales">0</b>جنيه مبيعات</div>
+        </div>
+        <p>واتساب</p><div class="bar"><i style="width:72%"></i></div>
+        <p>ماسنجر</p><div class="bar"><i style="width:48%"></i></div>
+        <p>انستجرام</p><div class="bar"><i style="width:61%"></i></div>
+        <p>متوسط الرد: 8 ثواني، التحويل لطلبات: 24%</p>
+      </section>
+
+      <section id="panel-connect" class="panel hidden">
+        <h3>اربط قنواتك</h3>
+        <div class="grid">
+          <div class="card"><h3>واتساب</h3><button class="btn" id="conn-WhatsApp" onclick="toggleConn('WhatsApp')"></button></div>
+          <div class="card"><h3>ماسنجر</h3><button class="btn" id="conn-Messenger" onclick="toggleConn('Messenger')"></button></div>
+          <div class="card"><h3>انستجرام</h3><button class="btn" id="conn-Instagram" onclick="toggleConn('Instagram')"></button></div>
+          <div class="card"><h3>التعليقات</h3><button class="btn" id="conn-Comments" onclick="toggleConn('Comments')"></button></div>
+        </div>
+        <p>الربط الحقيقي بيتم من حسابات ميتا الرسمية وقت التفعيل.</p>
+      </section>
+
+      <section id="panel-settings" class="panel hidden">
+        <h3>الإعدادات</h3>
+        <form onsubmit="return saveSettings(event)">
+          <input id="bizName" placeholder="اسم نشاطك">
+          <select id="tone"><option>ودود</option><option>رسمي</option><option>سريع ومختصر</option></select>
+          <textarea id="welcome" placeholder="رسالة الترحيب"></textarea>
+          <input id="hours" placeholder="مواعيد الشغل، مثال: 10 صباحاً إلى 12 بالليل">
+          <button class="btn">احفظ</button>
+        </form>
+      </section>
+
+      <section id="panel-admin" class="panel hidden">
+        <h3>الأدمن، طلبات التجربة والاشتراك</h3>
+        <div class="tablewrap"><table><thead><tr><th>النوع</th><th>الاسم</th><th>الرقم</th><th>التفاصيل</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+        <p>البيانات دي محفوظة على الجهاز ده للتجربة، والحفظ المركزي محتاج سيرفر وقت التفعيل.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
 
 <script>
-let plan = '', price = '';
-function choose(p, pr) {
-  plan = p; price = pr;
-  document.getElementById('chosen').textContent = 'اخترت باقة ' + p + '، ' + pr + ' جنيه في الشهر';
-  const box = document.getElementById('pay');
-  box.classList.remove('hidden');
-  box.scrollIntoView({behavior:'smooth'});
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.remove('hidden');setTimeout(()=>x.classList.add('hidden'),2400)}
+function enterApp(){document.getElementById('siteView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');window.scrollTo(0,0)}
+function exitApp(){document.getElementById('appView').classList.add('hidden');document.getElementById('siteView').classList.remove('hidden');window.scrollTo(0,0)}
+function showTab(tab,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));document.getElementById('panel-'+tab).classList.remove('hidden');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+let planName='',planPrice='',planPeriod='شهر';
+function updatePrices(){
+  const y=document.getElementById('yearly').checked;
+  const p=y?[4990,9990,19990]:[499,999,1999];
+  document.getElementById('price1').textContent=p[0];
+  document.getElementById('price2').textContent=p[1];
+  document.getElementById('price3').textContent=p[2];
+  document.querySelectorAll('.per').forEach(x=>x.textContent=y?'سنة':'شهر');
 }
-function payWhats() {
-  const m = document.querySelector('input[name="pay"]:checked');
-  if (!m) { alert('اختر طريقة الدفع الأول'); return; }
-  const text = 'أهلا، عايز أشترك في وصّل CRM. الباقة: ' + plan + ' (' + price + ' جنيه). طريقة الدفع: ' + m.value;
-  window.open('https://wa.me/201287024899?text=' + encodeURIComponent(text), '_blank');
+function choosePlan(name,monthly,yearly){
+  const y=document.getElementById('yearly').checked;
+  planName=name;planPrice=y?yearly:monthly;planPeriod=y?'سنة':'شهر';
+  document.getElementById('chosen').textContent='اخترت باقة '+name+'، '+planPrice+' جنيه / '+planPeriod;
+  const box=document.getElementById('pay');box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});
 }
-function trial(e) {
+let leads=load('wassal_leads',[]);
+function addLead(type,name,phone,detail){leads.push({type:type,name:name,phone:phone,detail:detail});save('wassal_leads',leads);renderLeads()}
+function payWhats(e){
   e.preventDefault();
-  const text = 'أهلا، عايز أبدأ تجربة وصّل CRM. الاسم: ' + document.getElementById('name').value + '، الرقم: ' + document.getElementById('phone').value + '، النشاط: ' + document.getElementById('job').value;
-  window.open('https://wa.me/201287024899?text=' + encodeURIComponent(text), '_blank');
+  const m=document.querySelector('input[name="paym"]:checked').value;
+  const name=document.getElementById('payName').value,phone=document.getElementById('payPhone').value;
+  addLead('اشتراك',name,phone,planName+' '+planPrice+' جنيه، '+m);
+  const text='أهلا، عايز أشترك في وصّل CRM. الاسم: '+name+'، الباقة: '+planName+' ('+planPrice+' جنيه / '+planPeriod+')، طريقة الدفع: '+m;
+  window.open('https://wa.me/201287024899?text='+encodeURIComponent(text),'_blank');
   return false;
 }
-const replies = [
-  'تمام، طلبك اتسجل. ابعت العنوان ونأكد معاك دلوقتي.',
-  'موجود. تحب تحجز النهارده ولا بكره؟',
-  'السعر شامل التوصيل. أكملك الطلب؟'
-];
-let i = 0;
-function demo() {
-  const d = document.createElement('div');
-  d.className = 'bubble ai';
-  d.textContent = replies[i % replies.length];
-  i++;
-  document.getElementById('chat').appendChild(d);
+function trial(e){
+  e.preventDefault();
+  const name=document.getElementById('tName').value,phone=document.getElementById('tPhone').value,job=document.getElementById('tJob').value;
+  const channels=[...document.querySelectorAll('input[name="tch"]:checked')].map(x=>x.value).join('، ');
+  addLead('تجربة',name,phone,job+'، '+channels);
+  const text='أهلا، عايز أبدأ تجربة وصّل CRM. الاسم: '+name+'، النشاط: '+job+'، القنوات: '+channels;
+  window.open('https://wa.me/201287024899?text='+encodeURIComponent(text),'_blank');
+  enterApp();toast('بدأت تجربتك، أهلا بيك في وصّل');
+  return false;
 }
+
+let convs=[
+ {id:1,name:'سارة محمد',channel:'واتساب',unread:2,msgs:[{from:'them',text:'أهلا، عايزة أعرف سعر التوصيل'},{from:'ai',text:'أهلا بيكي. ابعتي منطقتك وأقولك التوصيل على طول.'}]},
+ {id:2,name:'أحمد سمير',channel:'ماسنجر',unread:1,msgs:[{from:'them',text:'بكام الباقة الاحترافية؟'}]},
+ {id:3,name:'منى علي',channel:'انستجرام',unread:0,msgs:[{from:'them',text:'عندكم حجز بكره؟'},{from:'ai',text:'متاح. تحبي الساعة كام؟'}]},
+ {id:4,name:'كريم حسن',channel:'واتساب',unread:0,msgs:[{from:'them',text:'عايز أطلب وأدفع انستاباي'}]}
+];
+let selected=1,filter='الكل',simIndex=0;
+function badgeClass(ch){return ch==='واتساب'?'wa':ch==='ماسنجر'?'ms':'ig'}
+function setFilter(f){filter=f;renderConvs()}
+function renderConvs(){
+  const q=(document.getElementById('searchConv').value||'').trim();
+  document.getElementById('convList').innerHTML=convs
+    .filter(c=>(filter==='الكل'||c.channel===filter)&&c.name.includes(q))
+    .map(c=>'<button class="conv '+(c.id===selected?'active':'')+'" onclick="openConv('+c.id+')"><b>'+c.name+'</b> <span class="badge '+badgeClass(c.channel)+'">'+c.channel+'</span>'+(c.unread?' <span class="badge cm">'+c.unread+'</span>':'')+'<small>'+c.msgs[c.msgs.length-1].text+'</small></button>').join('');
+}
+function current(){return convs.find(c=>c.id===selected)}
+function openConv(id){selected=id;current().unread=0;renderConvs();renderChat()}
+function renderChat(){
+  const c=current();if(!c)return;
+  document.getElementById('chatHead').innerHTML=c.name+' <span class="badge '+badgeClass(c.channel)+'">'+c.channel+'</span>';
+  document.getElementById('chatBox').innerHTML=c.msgs.map(m=>'<div class="bubble '+m.from+'">'+(m.from==='ai'?'<b>رد ذكي: </b>':'')+m.text+'</div>').join('');
+}
+function replyFor(text){
+  text=text||'';
+  if(text.includes('سعر')||text.includes('بكام'))return 'الأسعار تبدأ من 499 جنيه. تحب أبعتلك الباقات كلها؟';
+  if(text.includes('توصيل'))return 'التوصيل متاح النهارده. ابعت العنوان وأحسبهولك على طول.';
+  if(text.includes('حجز')||text.includes('ميعاد'))return 'متاح. اختر اليوم والساعة وأأكدلك الحجز.';
+  if(text.includes('دفع')||text.includes('انستاباي'))return 'متاح انستاباي وكاش وتحويل وكارت. تحب تدفع بإيه؟';
+  if(text.includes('شكرا'))return 'العفو، تحت أمرك في أي وقت.';
+  return 'تمام، وصلتني رسالتك. ابعتلي التفاصيل وأكمل معاك على طول.';
+}
+function sendMsg(){
+  const input=document.getElementById('msgInput'),text=input.value.trim();if(!text)return;
+  current().msgs.push({from:'me',text:text});input.value='';renderChat();renderConvs();
+}
+function suggest(){
+  const msgs=current().msgs.filter(m=>m.from==='them');
+  document.getElementById('msgInput').value=replyFor(msgs.length?msgs[msgs.length-1].text:'');
+}
+function simulate(){
+  const qs=['بكام التوصيل لمدينة نصر؟','عايز أحجز ميعاد بكره','ممكن أدفع فودافون كاش؟','شكرا جدا'];
+  const q=qs[simIndex%qs.length];simIndex++;
+  current().msgs.push({from:'them',text:q});renderChat();renderConvs();
+  if(document.getElementById('autoReply').checked){
+    setTimeout(()=>{current().msgs.push({from:'ai',text:replyFor(q)});renderChat();renderConvs()},700);
+  }
+}
+
+let comments=[
+ {name:'هبة',channel:'انستجرام',text:'السعر كام؟',reply:'',hidden:false},
+ {name:'محمود',channel:'فيسبوك',text:'في توصيل للمحافظات؟',reply:'',hidden:false},
+ {name:'نور',channel:'انستجرام',text:'شكلها حلوة أوي',reply:'',hidden:false}
+];
+function renderComments(){
+  document.getElementById('commentList').innerHTML=comments.map((c,i)=>c.hidden?'':'<div class="box" style="margin:12px 0"><b>'+c.name+'</b> <span class="badge cm">'+c.channel+'</span><p>'+c.text+'</p>'+(c.reply?'<div class="bubble ai"><b>رد ذكي: </b>'+c.reply+'</div>':'')+'<button class="btn small" onclick="replyComment('+i+')">رد ذكي</button> <button class="btn light small" onclick="hideComment('+i+')">إخفاء</button></div>').join('');
+}
+function replyComment(i){comments[i].reply=replyFor(comments[i].text);renderComments();toast('اترد على التعليق')}
+function hideComment(i){comments[i].hidden=true;renderComments()}
+
+let customers=load('wassal_customers',[
+ {name:'سارة محمد',phone:'01000000001',channel:'واتساب',status:'دائم'},
+ {name:'أحمد سمير',phone:'01000000002',channel:'ماسنجر',status:'جديد'}
+]);
+function renderCustomers(){
+  document.getElementById('customerRows').innerHTML=customers.map(c=>'<tr><td>'+c.name+'</td><td>'+c.phone+'</td><td>'+c.channel+'</td><td>'+c.status+'</td></tr>').join('');
+  updateStats();
+}
+function addCustomer(e){
+  e.preventDefault();
+  customers.push({name:document.getElementById('cName').value,phone:document.getElementById('cPhone').value,channel:document.getElementById('cChannel').value,status:'جديد'});
+  save('wassal_customers',customers);renderCustomers();e.target.reset();toast('اتضاف العميل');return false;
+}
+
+let orders=load('wassal_orders',[
+ {id:'#101',customer:'سارة محمد',item:'باقة احترافية',total:999,status:'جديد'},
+ {id:'#102',customer:'كريم حسن',item:'باقة أساسية',total:499,status:'بيتجهز'}
+]);
+function renderOrders(){
+  document.getElementById('orderRows').innerHTML=orders.map((o,i)=>'<tr><td>'+o.id+'</td><td>'+o.customer+'</td><td>'+o.item+'</td><td>'+o.total+'</td><td><select onchange="updateStatus('+i+',this.value)">'+['جديد','بيتجهز','اتشحن','تم'].map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('');
+  updateStats();
+}
+function addOrder(e){
+  e.preventDefault();
+  orders.push({id:'#'+(103+orders.length),customer:document.getElementById('oCustomer').value,item:document.getElementById('oItem').value,total:Number(document.getElementById('oTotal').value),status:'جديد'});
+  save('wassal_orders',orders);renderOrders();e.target.reset();toast('اتضاف الطلب');return false;
+}
+function updateStatus(i,value){orders[i].status=value;save('wassal_orders',orders);updateStats();toast('اتحدثت حالة الطلب')}
+
+function sendCampaign(e){
+  e.preventDefault();
+  const n=Number(document.getElementById('campAudience').value);
+  const box=document.getElementById('campResult');box.classList.remove('hidden');
+  box.innerHTML='<h3>'+document.getElementById('campTitle').value+'</h3><p>اتبعتت على '+document.getElementById('campChannel').value+' لعدد '+n+'</p><p>اتفتحت: '+Math.round(n*.72)+'، ردود: '+Math.round(n*.18)+'</p>';
+  toast('الحملة اتبعتت');return false;
+}
+
+let conn=load('wassal_conn',{WhatsApp:true,Messenger:false,Instagram:false,Comments:true});
+function renderConn(){Object.keys(conn).forEach(k=>{const b=document.getElementById('conn-'+k);b.textContent=conn[k]?'متصل، افصل':'اربط دلوقتي';b.className='btn '+(conn[k]?'light':'')})}
+function toggleConn(k){conn[k]=!conn[k];save('wassal_conn',conn);renderConn();toast(conn[k]?'اتربطت القناة':'اتفصلت القناة')}
+
+function saveSettings(e){
+  e.preventDefault();
+  const s={biz:document.getElementById('bizName').value,tone:document.getElementById('tone').value,welcome:document.getElementById('welcome').value,hours:document.getElementById('hours').value};
+  save('wassal_settings',s);document.getElementById('appBiz').textContent=s.biz;toast('اتحفظت الإعدادات');return false;
+}
+function loadSettings(){
+  const s=load('wassal_settings',null);if(!s)return;
+  document.getElementById('bizName').value=s.biz||'';document.getElementById('tone').value=s.tone||'ودود';
+  document.getElementById('welcome').value=s.welcome||'';document.getElementById('hours').value=s.hours||'';
+  document.getElementById('appBiz').textContent=s.biz||'';
+}
+function renderLeads(){
+  document.getElementById('leadRows').innerHTML=leads.length?leads.map(l=>'<tr><td>'+l.type+'</td><td>'+l.name+'</td><td>'+l.phone+'</td><td>'+l.detail+'</td></tr>').join(''):'<tr><td colspan="4">لسه مفيش طلبات</td></tr>';
+}
+function updateStats(){
+  document.getElementById('statConvs').textContent=convs.length;
+  document.getElementById('statCustomers').textContent=customers.length;
+  document.getElementById('statOrders').textContent=orders.length;
+  document.getElementById('statSales').textContent=orders.reduce((a,o)=>a+Number(o.total||0),0);
+}
+updatePrices();renderConvs();renderChat();renderComments();renderCustomers();renderOrders();renderConn();renderLeads();loadSettings();updateStats();
 </script>
 </body>
 </html>
