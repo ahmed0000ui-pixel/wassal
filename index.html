@@ -1,726 +1,577 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وصّل CRM</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f4ff;color:#17172e;overflow-x:hidden}
-.bg-shapes span{position:fixed;pointer-events:none;z-index:0;opacity:.5}
-.bg-shapes .a{width:340px;height:340px;border:46px solid #e3dcff;border-radius:50%;top:-130px;left:-110px;animation:float 9s ease-in-out infinite}
-.bg-shapes .b{width:190px;height:190px;background:#ffe3d9;border-radius:42% 58% 63% 37%;bottom:8%;right:-70px;animation:float 11s ease-in-out infinite reverse}
-.bg-shapes .c{width:0;height:0;border-left:55px solid transparent;border-right:55px solid transparent;border-bottom:95px solid #fff0bd;top:42%;left:2%;animation:spinFloat 13s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(7deg)}}
-@keyframes spinFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-30px) rotate(10deg)}}
-header{position:sticky;top:0;z-index:10;background:rgba(246,244,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #e4defc;padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:bold}.logo span{color:#6c4cf1}
-nav a{color:#17172e;text-decoration:none;margin:0 9px;transition:.25s}
-.btn{position:relative;overflow:hidden;display:inline-block;background:#6c4cf1;color:#fff;border:0;padding:12px 21px;border-radius:14px;text-decoration:none;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 10px 22px rgba(108,76,241,.28);transition:transform .22s,box-shadow .22s,background .22s}
-.btn:active{transform:scale(.94)}
-.btn.light{background:#fff;color:#17172e;border:1px solid #ddd6fb;box-shadow:none}
-.btn.green{background:#00a86b;box-shadow:0 10px 22px rgba(0,168,107,.28)}
-.btn.small{padding:8px 14px;font-size:14px}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .55s ease-out forwards;pointer-events:none}
-@keyframes ripple{to{transform:scale(4);opacity:0}}
-.click-dot{position:fixed;width:16px;height:16px;border:3px solid #6c4cf1;border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);animation:clickPop .5s ease-out forwards}
-@keyframes clickPop{to{width:54px;height:54px;opacity:0}}
-main{position:relative;z-index:1;width:min(1280px,94%);margin:auto}
-.hero{position:relative;overflow:hidden;background:#17172e;color:#fff;border-radius:34px;margin-top:26px;padding:52px 6%;display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center;box-shadow:0 26px 55px rgba(23,23,46,.25)}
-.hero:before{content:"";position:absolute;width:420px;height:420px;border:70px solid rgba(108,76,241,.35);border-radius:50%;left:-150px;top:-190px;animation:float 10s ease-in-out infinite}
-.hero:after{content:"";position:absolute;width:180px;height:180px;background:#ffc531;border-radius:42% 58% 63% 37%;right:38%;bottom:-105px;opacity:.9;animation:float 8s ease-in-out infinite reverse}
-.hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.25;margin:0 0 14px}
-.hero h1 span{color:#ffc531}
-.hero p{font-size:19px;color:#d9d6f5;line-height:1.85}
-.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
-.phone{background:#fff;color:#17172e;border-radius:26px;padding:21px;transform:rotate(-2deg);box-shadow:0 24px 45px rgba(0,0,0,.28);animation:phoneFloat 5s ease-in-out infinite}
-@keyframes phoneFloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-12px)}}
-.marquee{direction:ltr;overflow:hidden;background:#ffc531;border-radius:16px;margin:20px 0;padding:11px 0;font-weight:bold}
-.marquee-track{display:flex;gap:34px;width:max-content;animation:marquee 18s linear infinite}
-@keyframes marquee{to{transform:translateX(-50%)}}
-h2{text-align:center;font-size:33px;margin:46px 0 8px}
-.sub{text-align:center;color:#66617f;margin:0 0 18px}
-.center{text-align:center}
-.plans,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card,.box{position:relative;background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:25px;box-shadow:0 12px 30px rgba(50,38,110,.07);transition:transform .3s,box-shadow .3s,outline .2s}
-.card{text-align:center}
-.card.featured{background:#6c4cf1;color:#fff}
-.card.featured ul{color:#eeeaff}.card.featured .btn{background:#fff;color:#6c4cf1}
-.card.selected{outline:4px solid #00a86b;box-shadow:0 22px 44px rgba(0,168,107,.25)}
-.card.featured.selected{outline-color:#ffc531}
-.card.selected:after{content:"✓ مختارة";position:absolute;top:14px;left:14px;background:#00a86b;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:bold;animation:pop .35s ease both}
-.price{font-size:41px;font-weight:bold;margin:13px 0}.price small{font-size:15px;opacity:.7}
-.pop{animation:pop .45s ease}
-@keyframes pop{0%{transform:scale(.82);opacity:.3}60%{transform:scale(1.09)}100%{transform:scale(1)}}
-ul{list-style:none;padding:0;line-height:2.05;color:#55516e}
-.toggle{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0 18px;font-size:17px;font-weight:bold}
-.switch{position:relative;width:62px;height:34px;display:inline-block}
-.switch input{opacity:0;width:0;height:0}
-.switch span{position:absolute;inset:0;background:#cfc7f5;border-radius:99px;cursor:pointer;transition:.3s}
-.switch span:before{content:"";position:absolute;width:26px;height:26px;background:#fff;border-radius:50%;top:4px;right:4px;transition:.3s;box-shadow:0 3px 9px rgba(0,0,0,.2)}
-.switch input:checked+span{background:#00a86b}
-.switch input:checked+span:before{transform:translateX(-28px)}
-.hidden{display:none!important}
-.pay label{display:inline-block;background:#f6f4ff;border:1px solid #ddd6fb;border-radius:13px;padding:11px 15px;margin:5px;cursor:pointer;transition:.25s}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1.5px solid #ddd6fb;border-radius:14px;font-family:inherit;font-size:16px;background:#fff;transition:.25s}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#6c4cf1;box-shadow:0 0 0 4px rgba(108,76,241,.14)}
-input[type=checkbox],input[type=radio]{width:auto;accent-color:#6c4cf1}
-.bubble{background:#f1efff;border-radius:17px;padding:13px 15px;margin:9px 0;max-width:82%;line-height:1.7;animation:pop .35s ease both}
-.bubble.me{background:#e9e6f7;margin-right:auto}
-.bubble.ai{background:#dcf6ea;margin-right:auto}
-.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;color:#fff;background:#777}
-.wa{background:#00a86b}.ms{background:#3567e8}.ig{background:#c24d8f}.cm{background:#e08a00}
-.icon{width:62px;height:62px;margin:0 auto 12px;display:grid;place-items:center;font-size:29px;border-radius:20px;background:#eee9ff;animation:float 6s ease-in-out infinite}
-.grid .card:nth-child(2) .icon{background:#dcf6ea}.grid .card:nth-child(3) .icon{background:#ffe3ef}
-.grid .card:nth-child(4) .icon{background:#fff0bd}.grid .card:nth-child(5) .icon{background:#ffe3d9}
-.grid .card:nth-child(6) .icon{background:#dff1ff}.grid .card:nth-child(7) .icon{background:#e7dcff}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:none}
-.api-box{position:relative;overflow:hidden;background:#17172e;color:#fff;border-radius:32px;padding:38px 5%;margin-top:20px;box-shadow:0 24px 50px rgba(23,23,46,.24)}
-.api-box:before{content:"";position:absolute;width:330px;height:330px;border:56px solid rgba(0,168,107,.35);border-radius:50%;left:-120px;top:-160px;animation:float 10s ease-in-out infinite}
-.api-box>*{position:relative;z-index:1}
-.api-box p{color:#d9d6f5;line-height:1.9;font-size:17px}
-.api-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:22px 0}
-.api-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px;text-align:center;transition:.3s}
-.api-step b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;background:#ffc531;color:#17172e;border-radius:50%;font-size:20px}
-.support-float{position:fixed;bottom:20px;left:20px;z-index:40;background:#00a86b;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 16px 34px rgba(0,168,107,.4);animation:phoneFloat 4s ease-in-out infinite}
-#appView{min-height:100vh}
-.trial-badge{background:#fff0bd;border:1px solid #f2d06b;border-radius:999px;padding:8px 15px;font-weight:bold}
-.app{position:relative;z-index:1;display:grid;grid-template-columns:262px 1fr;gap:18px;width:100%;margin:0;padding:18px;align-items:start}
-.side{position:sticky;top:86px;min-height:calc(100vh - 110px);background:#17172e;border-radius:24px;padding:18px;box-shadow:0 18px 38px rgba(23,23,46,.22)}
-.side button{display:block;width:100%;text-align:right;background:transparent;color:#fff;border:0;padding:15px;border-radius:13px;font-family:inherit;font-size:17px;cursor:pointer;transition:.25s;margin:3px 0}
-.side button.active{background:#6c4cf1;transform:translateX(-5px)}
-.panel{background:#fff;border:1px solid #e6e0fd;border-radius:24px;padding:28px;min-height:calc(100vh - 110px);box-shadow:0 14px 34px rgba(50,38,110,.08);animation:panelIn .38s ease both}
-@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:14px 0 20px}
-.mini{background:#f6f4ff;border:1px solid #e6e0fd;border-radius:17px;padding:16px;text-align:center}
-.mini b{font-size:26px;display:block;color:#6c4cf1}
-.inbox{display:grid;grid-template-columns:385px 1fr;gap:19px}
-.conv{display:block;width:100%;text-align:right;background:#fbfaff;border:1.5px solid #e6e0fd;border-radius:16px;padding:14px;margin:8px 0;cursor:pointer;font-family:inherit;transition:.25s;font-size:16px}
-.conv.active{border-color:#6c4cf1;background:#f0ebff}
-.conv small{color:#777;display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.filters button{margin:3px}
-.chatbox{border:1.5px solid #e6e0fd;border-radius:18px;padding:17px;min-height:52vh;background:#fbfaff}
-.sendrow{display:flex;gap:8px}.sendrow input{flex:1}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chips button{background:#eee9ff;border:1px solid #ddd6fb;border-radius:999px;padding:8px 14px;font-family:inherit;cursor:pointer;transition:.22s}
-.chips button:active{transform:scale(.93)}
-.ai-toggle{display:inline-block;background:#dcf6ea;border:1px solid #9fe3c2;border-radius:13px;padding:10px 15px;margin:12px 0;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse}th,td{padding:12px;border-bottom:1px solid #eee9ff;text-align:right}
-tbody tr{transition:.2s}
-.tablewrap{overflow-x:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.stat{border-radius:19px;padding:22px;text-align:center;background:#eee9ff;transition:.3s}
-.stat:nth-child(2){background:#dcf6ea}.stat:nth-child(3){background:#fff0bd}.stat:nth-child(4){background:#ffe3ef}
-.stat b{font-size:34px;display:block}
-.bar{height:15px;background:#eee9ff;border-radius:99px;overflow:hidden;margin:7px 0 15px}
-.bar i{display:block;height:100%;background:#6c4cf1;border-radius:99px;animation:grow 1.1s ease both}
-@keyframes grow{from{width:0}}
-.connect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
-.connect-grid .card{padding:34px 24px}
-.connect-grid .icon{width:78px;height:78px;font-size:38px;border-radius:25px}
-.status{display:inline-block;background:#fff0bd;color:#7a5a00;border-radius:999px;padding:6px 14px;font-weight:bold;margin:8px 0 16px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(18,17,38,.68);backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px}
-.video-box{width:min(560px,100%);background:#fff;border-radius:28px;padding:22px;animation:videoPop .4s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-@keyframes videoPop{from{opacity:0;transform:scale(.82) translateY(30px)}to{opacity:1;transform:none}}
-.video-screen{position:relative;overflow:hidden;background:#17172e;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:20px 20px;border-radius:22px;min-height:310px;padding:24px}
-.video-screen:before{content:"";position:absolute;width:190px;height:190px;border:34px solid rgba(108,76,241,.45);border-radius:50%;left:-70px;bottom:-90px;animation:float 7s ease-in-out infinite}
-.scene-line{position:relative;z-index:1;background:#fff;border-radius:16px;padding:13px 15px;margin:11px 0;max-width:82%;line-height:1.65;animation:sceneIn .55s cubic-bezier(.2,1.4,.4,1) both}
-.scene-line:nth-child(even){background:#dcf6ea;margin-right:auto}
-@keyframes sceneIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
-.cursor{position:absolute;z-index:2;width:19px;height:19px;background:#ffc531;border:3px solid #fff;border-radius:50% 50% 50% 4px;animation:cursorMove 3.4s ease-in-out infinite alternate;box-shadow:0 5px 14px rgba(0,0,0,.3)}
-@keyframes cursorMove{from{transform:translate(18px,18px)}to{transform:translate(300px,215px)}}
-#videoCaption{text-align:center;font-weight:bold;font-size:18px;min-height:30px}
-.progress{height:9px;background:#eee9ff;border-radius:99px;overflow:hidden;margin:12px 0 16px}
-.progress i{display:block;height:100%;width:0;background:#00a86b;border-radius:99px}
-@keyframes progress{from{width:0}to{width:100%}}
-.close{float:left;background:#f1efff;border:0;width:38px;height:38px;border-radius:50%;font-size:19px;cursor:pointer;transition:.25s}
-.lock-box{text-align:center}
-.lock-icon{font-size:64px;animation:phoneFloat 3s ease-in-out infinite}
-#toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#17172e;color:#fff;padding:13px 21px;border-radius:14px;z-index:60;animation:toastIn .35s ease both;box-shadow:0 16px 34px rgba(0,0,0,.25)}
-@keyframes toastIn{from{opacity:0;transform:translate(50%,24px)}to{opacity:1;transform:translate(50%,0)}}
-footer{position:relative;z-index:1;text-align:center;padding:36px;color:#777}
-@media(hover:hover){
-  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(108,76,241,.34)}
-  .card:hover{transform:translateY(-8px);box-shadow:0 22px 42px rgba(50,38,110,.14)}
-  nav a:hover{color:#6c4cf1}
-  .conv:hover{transform:translateX(-4px)}
-  .side button:hover{transform:translateX(-5px);background:rgba(255,255,255,.09)}
-  .stat:hover,.api-step:hover{transform:translateY(-6px)}
-  .pay label:hover{transform:translateY(-3px);border-color:#6c4cf1}
-  tbody tr:hover{background:#f6f4ff}
-  .close:hover{transform:rotate(90deg) scale(1.08)}
-}
-@media(max-width:820px){
-  .hero,.app,.inbox{grid-template-columns:1fr}
-  .app{padding:12px}
-  .side{position:static;min-height:auto;display:flex;overflow-x:auto}
-  .side button{white-space:nowrap;width:auto}
-  .panel{min-height:auto;padding:20px}
-  .chatbox{min-height:320px}
-  nav{display:none}
-}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#102033;--muted:#66788d;--brand:#6d28d9;--brand2:#06b6d4;--green:#16a34a;--red:#dc2626;--amber:#d97706;--line:#e2e8f0;--shadow:0 18px 45px rgba(15,35,60,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 90% -10%,#ddd6fe,transparent),radial-gradient(800px 450px at 0 20%,#cffafe,transparent),var(--bg);color:var(--ink)}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1440px,100%);margin:auto;padding:20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-size:28px;font-weight:900}.logo span{color:var(--brand)}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;background:#e8eef7;color:var(--ink);transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}.btn.green{background:var(--green);color:#fff}.btn.red{background:#fee2e2;color:var(--red)}.btn.small{padding:7px 11px;border-radius:10px;font-size:14px}
+.hero{text-align:center;padding:42px 10px 18px}.hero h1{font-size:clamp(34px,6vw,68px);margin:0;line-height:1.15}.hero p{color:var(--muted);font-size:19px}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow)}.toggle button{border:0;background:transparent;padding:10px 24px;border-radius:999px;font-weight:900}.toggle button.on{background:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.plan{transition:.25s}.plan:hover{transform:translateY(-6px)}.plan.selected{outline:3px solid var(--brand)}.price{font-size:42px;font-weight:950}.muted{color:var(--muted)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#ede9fe;color:var(--brand);font-weight:800;font-size:13px}.badge.green{background:#dcfce7;color:var(--green)}.badge.red{background:#fee2e2;color:var(--red)}.badge.amber{background:#fef3c7;color:var(--amber)}.badge.gray{background:#e2e8f0;color:#475569}
+section{margin:34px 0}.section-title{font-size:32px;margin:0 0 16px}.features .card{font-size:18px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(8,20,38,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}.modal.open{display:flex}.modal-box{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}textarea{min-height:90px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}.checks label{display:flex;gap:6px;align-items:center;background:#f1f5f9;padding:9px 12px;border-radius:999px;margin:0}.checks input{width:auto}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}.side{position:sticky;top:86px}.side button{display:block;width:100%;text-align:right;margin:6px 0}.side button.on{background:var(--brand);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.kpi b{font-size:32px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#f8fafc}.tablebox{overflow:auto;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.empty{text-align:center;padding:48px 18px;color:var(--muted)}.empty .big{font-size:54px}.list{display:grid;gap:12px}.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.toast{position:fixed;bottom:20px;right:20px;z-index:80;background:#102033;color:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);display:none;max-width:min(440px,90vw)}
+.lock{text-align:center;padding:60px 20px}.lock .big{font-size:70px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto}.side button{white-space:nowrap;width:auto}.row{grid-template-columns:1fr}.wrap{padding:14px}}
 </style>
 </head>
 <body>
-<div class="bg-shapes"><span class="a"></span><span class="b"></span><span class="c"></span></div>
-
-<div id="siteView">
-<header>
-  <div class="logo">وصّ<span>ل</span></div>
-  <nav><a href="#plans">الباقات</a><a href="#features">المميزات</a><a href="#connectSection">الربط والـ API</a><a href="#trial">التجربة</a></nav>
-  <div>
-    <button class="btn light small" onclick="enterApp()">دخول</button>
-    <a class="btn small" href="#trial">ابدأ مجاناً</a>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div>
-      <h1>كل رسايل عملائك<br><span>في مكان واحد</span></h1>
-      <p>واتساب وماسنجر وانستجرام والتعليقات، والذكاء بيرد لوحده وانت تتابع بس.</p>
-      <div class="actions">
-        <a class="btn green" href="#trial">ابدأ 7 أيام مجاناً</a>
-        <button class="btn light" onclick="openVideo('inbox')">▶ شوف شرح سريع</button>
-      </div>
-    </div>
-    <div class="phone">
-      <span class="badge wa">واتساب</span>
-      <div class="bubble">أهلا، عايز أعرف الأسعار والتوصيل</div>
-      <div class="bubble ai">أهلا بيك. ابعت منطقتك وأقولك السعر والتوصيل على طول.</div>
-      <span class="badge ig">انستجرام</span>
-      <div class="bubble">لسه متاح الحجز بكره؟</div>
-      <div class="bubble ai">متاح. تحب الساعة كام؟</div>
-    </div>
-  </section>
-
-  <div class="marquee"><div class="marquee-track">
-    <span>واتساب</span><span>ماسنجر</span><span>انستجرام</span><span>تعليقات</span><span>رد تلقائي</span><span>طلبات</span><span>حملات</span><span>تقارير</span>
-    <span>واتساب</span><span>ماسنجر</span><span>انستجرام</span><span>تعليقات</span><span>رد تلقائي</span><span>طلبات</span><span>حملات</span><span>تقارير</span>
-  </div></div>
-
-  <h2 id="plans">الباقات</h2>
-  <p class="sub">دوس على الباقة هتتعلم، وادفع بالطريقة اللي تريحك</p>
-  <div class="center"><button class="btn light small" onclick="openVideo('plans')">▶ شرح الباقات والدفع</button></div>
-  <div class="toggle">شهري
-    <label class="switch"><input type="checkbox" id="yearly" onchange="updatePrices()"><span></span></label>
-    سنوي، شهرين مجاناً
-  </div>
-  <section class="plans">
-    <div class="card reveal" id="plan1" onclick="selectCard('plan1')"><h3>الأساسية</h3><div class="price"><span id="price1">499</span> <small>جنيه / <span class="per">شهر</span></small></div>
-      <ul><li>قناة واحدة</li><li>ردود ذكية</li><li>عملاء وطلبات</li><li>تقارير بسيطة</li></ul>
-      <button class="btn" onclick="choosePlan('الأساسية',499,4990,'plan1')">اشترك</button></div>
-    <div class="card featured reveal" id="plan2" onclick="selectCard('plan2')"><h3>الاحترافية</h3><div class="price"><span id="price2">999</span> <small>جنيه / <span class="per">شهر</span></small></div>
-      <ul><li>كل القنوات</li><li>رد على التعليقات</li><li>حملات وطلبات</li><li>تقارير كاملة</li></ul>
-      <button class="btn" onclick="choosePlan('الاحترافية',999,9990,'plan2')">اشترك</button></div>
-    <div class="card reveal" id="plan3" onclick="selectCard('plan3')"><h3>الشركات</h3><div class="price"><span id="price3">1999</span> <small>جنيه / <span class="per">شهر</span></small></div>
-      <ul><li>كل المميزات</li><li>فريق كامل</li><li>أدمن وصلاحيات</li><li>دعم أولوية</li></ul>
-      <button class="btn" onclick="choosePlan('الشركات',1999,19990,'plan3')">اشترك</button></div>
-  </section>
-
-  <section id="pay" class="box pay hidden" style="margin-top:20px">
-    <h3 id="chosen"></h3>
-    <form onsubmit="return payWhats(event)">
-      <input id="payName" placeholder="اسمك" required>
-      <input id="payPhone" placeholder="رقم الواتساب" required>
-      <p>اختر طريقة الدفع:</p>
-      <label><input type="radio" name="paym" value="انستاباي" required> انستاباي</label>
-      <label><input type="radio" name="paym" value="فودافون كاش"> فودافون كاش</label>
-      <label><input type="radio" name="paym" value="أورانج كاش"> أورانج كاش</label>
-      <label><input type="radio" name="paym" value="اتصالات كاش"> اتصالات كاش</label>
-      <label><input type="radio" name="paym" value="فوري"> فوري</label>
-      <label><input type="radio" name="paym" value="تحويل بنكي"> تحويل بنكي</label>
-      <label><input type="radio" name="paym" value="كارت"> كارت</label>
-      <br><br><button class="btn green" type="submit">أكمل الاشتراك على واتساب</button>
-    </form>
-  </section>
-
-  <h2 id="features">كل حاجة في مكان واحد</h2>
-  <p class="sub">دوس شرح على أي نقطة وشوفها بتشتغل</p>
-  <section class="grid">
-    <div class="card reveal"><div class="icon">💬</div><h3>صندوق موحد</h3><p>كل المحادثات قدامك.</p><button class="btn light small" onclick="openVideo('inbox')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">⚡</div><h3>رد تلقائي</h3><p>بيرد في ثواني، طول اليوم.</p><button class="btn light small" onclick="openVideo('ai')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🗨️</div><h3>التعليقات</h3><p>رد وإخفاء من نفس المكان.</p><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">👥</div><h3>العملاء</h3><p>بياناتهم وطلباتهم محفوظة.</p><button class="btn light small" onclick="openVideo('customers')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🧾</div><h3>الطلبات</h3><p>تابع كل طلب وحالته.</p><button class="btn light small" onclick="openVideo('orders')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">📣</div><h3>الحملات</h3><p>ابعت عرضك لعملائك.</p><button class="btn light small" onclick="openVideo('campaigns')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">📊</div><h3>التقارير</h3><p>مبيعات وردود وتحويل.</p><button class="btn light small" onclick="openVideo('reports')">▶ الشرح</button></div>
-  </section>
-
-  <h2 id="connectSection">الربط والـ API</h2>
-  <p class="sub">مكان الربط لوحده، والدعم بيظبطهولك</p>
-  <section class="api-box reveal">
-    <h3 style="font-size:27px;margin-top:0">عايز تربط حساباتك وتفعّل الـ API؟</h3>
-    <p>الـ API هو اللي بيخلي وصّل يستقبل رسايل واتساب وماسنجر وانستجرام رسمياً من ميتا ويرد عليها. تفعيله بيحتاج موافقة حسابك، فمش هتدخل أي أكواد بنفسك. كلم الدعم واحنا نربطلك كل حاجة.</p>
-    <div class="api-steps">
-      <div class="api-step"><b>1</b>كلم الدعم على واتساب</div>
-      <div class="api-step"><b>2</b>ابعت رقمك وصفحتك وحسابك</div>
-      <div class="api-step"><b>3</b>وافق على الربط من ميتا</div>
-      <div class="api-step"><b>4</b>الـ API يتفعل والرد يشتغل</div>
-    </div>
-    <div class="actions">
-      <button class="btn green" onclick="supportLink('عام')">💬 كلم الدعم عشان تحصل على الـ API</button>
-      <button class="btn light" onclick="openVideo('connect')">▶ شرح الربط بالفيديو</button>
-    </div>
-  </section>
-  <section class="grid" style="margin-top:18px">
-    <div class="card reveal"><div class="icon">🟢</div><h3>واتساب</h3><p>ربط رقم شغلك بالـ API.</p><button class="btn green small" onclick="supportLink('واتساب')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🔵</div><h3>ماسنجر</h3><p>ربط صفحة فيسبوك بالـ API.</p><button class="btn green small" onclick="supportLink('ماسنجر')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🟣</div><h3>انستجرام</h3><p>ربط حساب الشغل بالـ API.</p><button class="btn green small" onclick="supportLink('انستجرام')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
-    <div class="card reveal"><div class="icon">🗨️</div><h3>التعليقات</h3><p>رد تلقائي على التعليقات.</p><button class="btn green small" onclick="supportLink('التعليقات')">اطلب الربط من الدعم</button><br><br><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
-  </section>
-
-  <h2 id="trial">جرّب 7 أيام مجاناً</h2>
-  <p class="sub">التجربة تدخلك اللوحة على طول، وبعد 7 أيام تقفل لحد ما تشترك</p>
-  <section class="box reveal">
-    <button type="button" class="btn light small" onclick="openVideo('trial')">▶ شرح التجربة</button>
-    <form onsubmit="return trial(event)">
-      <input id="tName" placeholder="اسمك" required>
-      <input id="tPhone" placeholder="رقم الواتساب" required>
-      <select id="tJob" required>
-        <option value="">نشاطك إيه؟</option><option>مطعم</option><option>متجر</option>
-        <option>عيادة</option><option>صالون</option><option>عقارات</option><option>أخرى</option>
-      </select>
-      <p>
-        <label><input type="checkbox" name="tch" value="واتساب" checked> واتساب</label>
-        <label><input type="checkbox" name="tch" value="ماسنجر"> ماسنجر</label>
-        <label><input type="checkbox" name="tch" value="انستجرام"> انستجرام</label>
-        <label><input type="checkbox" name="tch" value="تعليقات"> تعليقات</label>
-      </p>
-      <button class="btn green" type="submit">ابدأ التجربة وادخل اللوحة</button>
-    </form>
-  </section>
-</main>
-<footer>وصّل CRM</footer>
-</div>
-
-<div id="appView" class="hidden">
-  <header>
-    <div class="logo">وصّ<span>ل</span> <small id="appBiz" style="font-size:15px"></small></div>
-    <span class="trial-badge" id="trialBadge">وضع العرض</span>
-    <div>
-      <button class="btn green small" onclick="supportLink('عام')">💬 الدعم</button>
-      <button class="btn light small" onclick="exitApp()">رجوع للموقع</button>
-    </div>
-  </header>
-  <div class="app">
-    <aside class="side">
-      <button class="active" onclick="showTab('inbox',this)">💬 المحادثات</button>
-      <button onclick="showTab('comments',this)">🗨️ التعليقات</button>
-      <button onclick="showTab('customers',this)">👥 العملاء</button>
-      <button onclick="showTab('orders',this)">🧾 الطلبات</button>
-      <button onclick="showTab('campaigns',this)">📣 الحملات</button>
-      <button onclick="showTab('reports',this)">📊 التقارير</button>
-      <button onclick="showTab('connect',this)">🔗 الربط والـ API</button>
-      <button onclick="showTab('settings',this)">⚙️ الإعدادات</button>
-      <button onclick="showTab('admin',this)">🛡️ الأدمن</button>
-    </aside>
-
-    <div>
-      <section id="panel-inbox" class="panel">
-        <div class="panel-head"><h3>المحادثات</h3><button class="btn light small" onclick="openVideo('inbox')">▶ شرح بالفيديو</button></div>
-        <div class="mini-stats">
-          <div class="mini"><b id="miniConvs">0</b>محادثة</div>
-          <div class="mini"><b>128</b>رد ذكي</div>
-          <div class="mini"><b>12</b>طلب جديد</div>
-          <div class="mini"><b>8 ثواني</b>متوسط الرد</div>
-        </div>
-        <div class="inbox">
-          <div>
-            <input id="searchConv" placeholder="دور على عميل" oninput="renderConvs()">
-            <div class="filters">
-              <button class="btn light small" onclick="setFilter('الكل')">الكل</button>
-              <button class="btn light small" onclick="setFilter('واتساب')">واتساب</button>
-              <button class="btn light small" onclick="setFilter('ماسنجر')">ماسنجر</button>
-              <button class="btn light small" onclick="setFilter('انستجرام')">انستجرام</button>
-            </div>
-            <div id="convList"></div>
-          </div>
-          <div>
-            <h4 id="chatHead"></h4>
-            <div id="chatBox" class="chatbox"></div>
-            <label class="ai-toggle"><input type="checkbox" id="autoReply" checked> ⚡ الرد التلقائي شغال</label>
-            <div class="chips">
-              <button onclick="quickReply('الأسعار تبدأ من 499 جنيه، أبعتلك الباقات؟')">الأسعار</button>
-              <button onclick="quickReply('التوصيل متاح النهارده، ابعت عنوانك')">التوصيل</button>
-              <button onclick="quickReply('الحجز متاح، تحب الساعة كام؟')">الحجز</button>
-              <button onclick="quickReply('الدفع متاح انستاباي وكاش وتحويل وكارت')">الدفع</button>
-            </div>
-            <div class="sendrow">
-              <input id="msgInput" placeholder="اكتب ردك" onkeydown="if(event.key==='Enter')sendMsg()">
-              <button class="btn" onclick="sendMsg()">ابعت</button>
-            </div>
-            <button class="btn light small" onclick="openVideo('ai')">▶ شرح الرد الذكي</button>
-            <button class="btn light small" onclick="suggest()">اقترح رد ذكي</button>
-            <button class="btn light small" onclick="simulate()">رسالة عميل جديدة</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="panel-comments" class="panel hidden">
-        <div class="panel-head"><h3>التعليقات</h3><button class="btn light small" onclick="openVideo('comments')">▶ شرح بالفيديو</button></div>
-        <div id="commentList"></div>
-      </section>
-
-      <section id="panel-customers" class="panel hidden">
-        <div class="panel-head"><h3>العملاء</h3><button class="btn light small" onclick="openVideo('customers')">▶ شرح بالفيديو</button></div>
-        <form onsubmit="return addCustomer(event)">
-          <input id="cName" placeholder="الاسم" required>
-          <input id="cPhone" placeholder="الرقم" required>
-          <select id="cChannel"><option>واتساب</option><option>ماسنجر</option><option>انستجرام</option></select>
-          <button class="btn">ضيف عميل</button>
-        </form>
-        <div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الرقم</th><th>القناة</th><th>الحالة</th></tr></thead><tbody id="customerRows"></tbody></table></div>
-      </section>
-
-      <section id="panel-orders" class="panel hidden">
-        <div class="panel-head"><h3>الطلبات</h3><button class="btn light small" onclick="openVideo('orders')">▶ شرح بالفيديو</button></div>
-        <form onsubmit="return addOrder(event)">
-          <input id="oCustomer" placeholder="اسم العميل" required>
-          <input id="oItem" placeholder="الطلب" required>
-          <input id="oTotal" type="number" placeholder="الإجمالي" required>
-          <button class="btn">ضيف طلب</button>
-        </form>
-        <div class="tablewrap"><table><thead><tr><th>رقم</th><th>العميل</th><th>الطلب</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="orderRows"></tbody></table></div>
-      </section>
-
-      <section id="panel-campaigns" class="panel hidden">
-        <div class="panel-head"><h3>حملة جديدة</h3><button class="btn light small" onclick="openVideo('campaigns')">▶ شرح بالفيديو</button></div>
-        <form onsubmit="return sendCampaign(event)">
-          <input id="campTitle" placeholder="اسم الحملة" required>
-          <select id="campChannel"><option>واتساب</option><option>ماسنجر</option><option>انستجرام</option></select>
-          <input id="campAudience" type="number" value="100" min="1" required>
-          <textarea id="campMsg" placeholder="رسالة العرض" required></textarea>
-          <button class="btn">ابعت الحملة</button>
-        </form>
-        <div id="campResult" class="box hidden" style="margin-top:16px"></div>
-      </section>
-
-      <section id="panel-reports" class="panel hidden">
-        <div class="panel-head"><h3>التقارير</h3><button class="btn light small" onclick="openVideo('reports')">▶ شرح بالفيديو</button></div>
-        <div class="stats">
-          <div class="stat"><b id="statConvs">0</b>محادثة</div>
-          <div class="stat"><b id="statCustomers">0</b>عميل</div>
-          <div class="stat"><b id="statOrders">0</b>طلب</div>
-          <div class="stat"><b id="statSales">0</b>جنيه مبيعات</div>
-        </div>
-        <p>واتساب</p><div class="bar"><i style="width:72%"></i></div>
-        <p>ماسنجر</p><div class="bar"><i style="width:48%"></i></div>
-        <p>انستجرام</p><div class="bar"><i style="width:61%"></i></div>
-        <p>متوسط الرد: 8 ثواني، التحويل لطلبات: 24%</p>
-      </section>
-
-      <section id="panel-connect" class="panel hidden">
-        <div class="panel-head"><h3>الربط والـ API</h3><button class="btn light small" onclick="openVideo('connect')">▶ شرح بالفيديو</button></div>
-        <p>الربط الحقيقي بيتم عن طريق الدعم من حسابات ميتا الرسمية، مش زرار وهمي. دوس اطلب الربط والدعم هيكمل معاك لحد ما الـ API يتفعل.</p>
-        <div class="connect-grid">
-          <div class="card"><div class="icon">🟢</div><h3>واتساب</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('واتساب')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('whatsapp')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🔵</div><h3>ماسنجر</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('ماسنجر')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('messenger')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🟣</div><h3>انستجرام</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('انستجرام')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('instagram')">▶ الشرح</button></div>
-          <div class="card"><div class="icon">🗨️</div><h3>التعليقات</h3><span class="status">بانتظار تفعيل الـ API</span><br><button class="btn green" onclick="supportLink('التعليقات')">كلم الدعم للربط</button><br><br><button class="btn light small" onclick="openVideo('comments')">▶ الشرح</button></div>
-        </div>
-      </section>
-
-      <section id="panel-settings" class="panel hidden">
-        <div class="panel-head"><h3>الإعدادات</h3><button class="btn light small" onclick="openVideo('settings')">▶ شرح بالفيديو</button></div>
-        <form onsubmit="return saveSettings(event)">
-          <input id="bizName" placeholder="اسم نشاطك">
-          <select id="tone"><option>ودود</option><option>رسمي</option><option>سريع ومختصر</option></select>
-          <textarea id="welcome" placeholder="رسالة الترحيب"></textarea>
-          <input id="hours" placeholder="مواعيد الشغل، مثال: 10 صباحاً إلى 12 بالليل">
-          <button class="btn">احفظ</button>
-        </form>
-      </section>
-
-      <section id="panel-admin" class="panel hidden">
-        <div class="panel-head"><h3>الأدمن، طلبات التجربة والاشتراك</h3><button class="btn light small" onclick="openVideo('admin')">▶ شرح بالفيديو</button></div>
-        <div class="tablewrap"><table><thead><tr><th>النوع</th><th>الاسم</th><th>الرقم</th><th>التفاصيل</th></tr></thead><tbody id="leadRows"></tbody></table></div>
-        <p>البيانات دي محفوظة على الجهاز ده للتجربة، والحفظ المركزي محتاج سيرفر وقت التفعيل.</p>
-        <button class="btn light small" onclick="simulateExpire()">جرّب قفل انتهاء التجربة</button>
-        <button class="btn light small" onclick="resetTrial()">إعادة التجربة للاختبار</button>
-      </section>
-    </div>
-  </div>
-</div>
-
-<button class="support-float" onclick="supportLink('عام')">💬 الدعم</button>
-
-<div id="videoModal" class="modal hidden" onclick="if(event.target===this)closeVideo()">
-  <div class="video-box">
-    <button class="close" onclick="closeVideo()">✕</button>
-    <h3 id="videoTitle"></h3>
-    <div class="video-screen">
-      <div id="videoScene"></div>
-      <div class="cursor"></div>
-    </div>
-    <p id="videoCaption"></p>
-    <div class="progress"><i id="videoProgress"></i></div>
-    <button class="btn light small" onclick="openVideo(currentVideo)">↻ شغله تاني</button>
-    <button class="btn small" onclick="closeVideo()">تمام، فهمت</button>
-  </div>
-</div>
-
-<div id="lockScreen" class="modal hidden">
-  <div class="video-box lock-box">
-    <div class="lock-icon">🔒</div>
-    <h3>انتهت تجربتك المجانية</h3>
-    <p>عدت 7 أيام. اشترك دلوقتي عشان اللوحة تفتح وتكمل شغلك.</p>
-    <div class="actions" style="justify-content:center">
-      <button class="btn green" onclick="goSubscribe()">اشترك دلوقتي</button>
-      <button class="btn light" onclick="supportLink('عام')">كلم الدعم</button>
-    </div>
-  </div>
-</div>
-
-<div id="toast" class="hidden"></div>
-
+<header><div class="wrap nav"><div class="logo">وصّل <span>CRM</span></div><div class="flex" id="topActions"></div></div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
 <script>
-function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null||v===undefined?d:v}catch(e){return d}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.remove('hidden');setTimeout(()=>x.classList.add('hidden'),2400)}
-function supportLink(channel){
-  const text=channel==='عام'?'أهلا، محتاج دعم في وصّل CRM وعايز أعرف إزاي أحصل على الـ API وأربط حساباتي':'أهلا، عايز أربط '+channel+' وأفعّل الـ API في وصّل CRM';
-  window.open('https://wa.me/201287024899?text='+encodeURIComponent(text),'_blank');
-}
-const TRIAL_MS=7*24*60*60*1000;
-function trialExpired(){const s=load('wassal_trial_start',null);return !!s&&Date.now()-s>TRIAL_MS}
-function updateTrialBadge(){
-  const s=load('wassal_trial_start',null),b=document.getElementById('trialBadge');if(!b)return;
-  if(!s){b.textContent='وضع العرض';return}
-  const left=Math.ceil((s+TRIAL_MS-Date.now())/(24*60*60*1000));
-  b.textContent=left>0?'باقي '+left+' يوم من التجربة':'انتهت التجربة';
-}
-function showLock(){document.getElementById('lockScreen').classList.remove('hidden');updateTrialBadge()}
-function closeLock(){document.getElementById('lockScreen').classList.add('hidden')}
-function goSubscribe(){closeLock();exitApp();setTimeout(()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'}),80)}
-function simulateExpire(){save('wassal_trial_start',Date.now()-8*24*60*60*1000);showLock()}
-function resetTrial(){try{localStorage.removeItem('wassal_trial_start')}catch(e){}closeLock();updateTrialBadge();toast('اتصفرت التجربة للاختبار')}
-function enterApp(){
-  if(trialExpired()){showLock();return}
-  document.getElementById('siteView').classList.add('hidden');
-  document.getElementById('appView').classList.remove('hidden');
-  updateTrialBadge();window.scrollTo(0,0);
-}
-function exitApp(){document.getElementById('appView').classList.add('hidden');document.getElementById('siteView').classList.remove('hidden');window.scrollTo(0,0)}
-function showTab(tab,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));document.getElementById('panel-'+tab).classList.remove('hidden');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const SUPABASE_URL="https://ubcwwzgedpurmdetevoq.supabase.co";
+const SUPABASE_KEY="sb_publishable_Tcnxip8w6DpVzS1PsIaNJA_EfYZuZ8h";
+const OWNER_WHATSAPP="201287024899";
 
-const VIDEOS={
- plans:{title:'شرح الباقات والدفع',steps:['دوس على الباقة هتتعلم','اختار شهري أو سنوي','اختار طريقة الدفع','هيتحول واتساب يكمل معاك'],scene:['💳 الباقة الاحترافية 999 جنيه','✓ اتعلمت الباقة','الدفع: انستاباي أو كاش أو كارت','تمام، أكمل على واتساب ✅']},
- trial:{title:'شرح التجربة المجانية',steps:['اكتب اسمك ورقمك','اختار نشاطك وقنواتك','هتدخل اللوحة على طول','بعد 7 أيام تقفل لحد ما تشترك'],scene:['✍️ الاسم ورقم الواتساب','نشاطك: مطعم، متجر، عيادة','أهلا بيك في اللوحة 🎉','🔒 انتهت التجربة، اشترك']},
- inbox:{title:'شرح الصندوق الموحد',steps:['كل الرسايل في مكان واحد','فلتر حسب القناة','دوس على العميل','رد من نفس الشاشة'],scene:['🟢 واتساب: عايز أعرف السعر','🔵 ماسنجر: في توصيل؟','🟣 انستجرام: متاح بكره؟','كلهم قدامك في شاشة واحدة']},
- ai:{title:'شرح الرد الذكي',steps:['العميل يبعت رسالته','الذكاء يفهم قصده','يرد في ثواني لوحده','وانت تقدر تتدخل أي وقت'],scene:['العميل: بكام التوصيل؟','⚡ الذكاء فهم السؤال','الرد: ابعت منطقتك وأحسبهولك','اترد في 8 ثواني ✅']},
- comments:{title:'شرح التعليقات',steps:['تعليقاتك كلها هنا','دوس رد ذكي','هيترد على التعليق','أو اخفي اللي مش عاجبك'],scene:['🗨️ تعليق: السعر كام؟','دوس رد ذكي','الرد اتبعت على التعليق ✅','تعليق مزعج؟ اخفيه']},
- customers:{title:'شرح العملاء',steps:['كل عميل متسجل هنا','ضيف عميل جديد','شوف قناته وحالته','بياناته محفوظة على طول'],scene:['👥 سارة، واتساب، دائم','ضيف عميل جديد','الاسم والرقم والقناة','اتحفظ ✅']},
- orders:{title:'شرح الطلبات',steps:['ضيف الطلب واسم العميل','اكتب الإجمالي','غير الحالة وانت شغال','من جديد لحد تم'],scene:['🧾 طلب جديد #103','الإجمالي 999 جنيه','الحالة: بيتجهز','الحالة: تم ✅']},
- campaigns:{title:'شرح الحملات',steps:['اكتب اسم الحملة','اختار القناة والعدد','اكتب رسالة العرض','ابعت وشوف النتيجة'],scene:['📣 عرض نهاية الأسبوع','واتساب لعدد 100 عميل','خصم 20% النهارده بس','اتفتحت 72، ردود 18']},
- reports:{title:'شرح التقارير',steps:['شوف محادثاتك وعملائك','طلباتك ومبيعاتك','أنهي قناة شغالة أكتر','سرعة الرد والتحويل'],scene:['📊 مبيعات: 1498 جنيه','واتساب الأقوى 72%','متوسط الرد 8 ثواني','التحويل لطلبات 24%']},
- connect:{title:'شرح الربط والـ API',steps:['كلم الدعم على واتساب','ابعت رقمك وصفحتك وحسابك','وافق على الربط من ميتا','الـ API يتفعل والرد يشتغل'],scene:['💬 كلم الدعم عشان الـ API','ابعت بيانات حساباتك','موافقة رسمية من ميتا','الـ API اتفعل ✅']},
- whatsapp:{title:'شرح ربط واتساب',steps:['دوس كلم الدعم للربط','ابعت رقم شغلك','وافق على الربط الرسمي','رسايل واتساب هتوصلك هنا'],scene:['🟢 ربط واتساب بالـ API','رقم شغلك للدعم','موافقة رسمية من ميتا','رسايلك بقت في اللوحة ✅']},
- messenger:{title:'شرح ربط ماسنجر',steps:['دوس كلم الدعم للربط','ابعت صفحة فيسبوك','وافق على الربط الرسمي','رسايل الصفحة هتوصلك هنا'],scene:['🔵 ربط ماسنجر بالـ API','صفحتك للدعم','موافقة رسمية من ميتا','رسايل الصفحة في اللوحة ✅']},
- instagram:{title:'شرح ربط انستجرام',steps:['دوس كلم الدعم للربط','ابعت حساب الشغل','وافق على الربط الرسمي','الرسايل والتعليقات هنا'],scene:['🟣 ربط انستجرام بالـ API','حساب الشغل للدعم','موافقة رسمية من ميتا','رسايل وتعليقات في اللوحة ✅']},
- settings:{title:'شرح الإعدادات',steps:['اكتب اسم نشاطك','اختار أسلوب الرد','اكتب رسالة الترحيب','احفظ وخلاص'],scene:['⚙️ اسم نشاطك','الأسلوب: ودود','أهلا بيك، تحت أمرك','اتحفظت ✅']},
- admin:{title:'شرح الأدمن',steps:['طلبات التجربة هنا','طلبات الاشتراك هنا','شوف الاسم والرقم','وتفاصيل كل طلب'],scene:['🛡️ طلب تجربة جديد','طلب اشتراك احترافية','الاسم والرقم والتفاصيل','تابعهم من هنا']}
-};
-let currentVideo='inbox',videoTimer=null;
-function openVideo(key){
-  const v=VIDEOS[key];if(!v)return;currentVideo=key;
-  document.getElementById('videoModal').classList.remove('hidden');
-  document.getElementById('videoTitle').textContent='▶ '+v.title;
-  document.getElementById('videoScene').innerHTML=v.scene.map((s,i)=>'<div class="scene-line" style="animation-delay:'+(i*0.85)+'s">'+s+'</div>').join('');
-  const cap=document.getElementById('videoCaption');cap.textContent=v.steps[0];
-  let i=0;clearInterval(videoTimer);
-  videoTimer=setInterval(()=>{i++;if(i<v.steps.length){cap.textContent=v.steps[i]}else{clearInterval(videoTimer)}},1600);
-  const bar=document.getElementById('videoProgress');
-  bar.style.animation='none';void bar.offsetWidth;
-  bar.style.animation='progress '+(v.steps.length*1.6)+'s linear forwards';
-}
-function closeVideo(){document.getElementById('videoModal').classList.add('hidden');clearInterval(videoTimer)}
-
-let planName='',planPrice='',planPeriod='شهر';
-function selectCard(id){
-  document.querySelectorAll('.plans .card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById(id).classList.add('selected');
-}
-function updatePrices(){
-  const y=document.getElementById('yearly').checked;
-  const p=y?[4990,9990,19990]:[499,999,1999];
-  document.getElementById('price1').textContent=p[0];
-  document.getElementById('price2').textContent=p[1];
-  document.getElementById('price3').textContent=p[2];
-  document.querySelectorAll('.per').forEach(x=>x.textContent=y?'سنة':'شهر');
-  document.querySelectorAll('.price').forEach(x=>{x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});
-}
-function choosePlan(name,monthly,yearly,cardId){
-  selectCard(cardId);
-  const y=document.getElementById('yearly').checked;
-  planName=name;planPrice=y?yearly:monthly;planPeriod=y?'سنة':'شهر';
-  document.getElementById('chosen').textContent='✓ اخترت باقة '+name+'، '+planPrice+' جنيه / '+planPeriod;
-  const box=document.getElementById('pay');box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});
-}
-let leads=load('wassal_leads',[]);
-function addLead(type,name,phone,detail){leads.push({type:type,name:name,phone:phone,detail:detail});save('wassal_leads',leads);renderLeads()}
-function payWhats(e){
-  e.preventDefault();
-  const m=document.querySelector('input[name="paym"]:checked').value;
-  const name=document.getElementById('payName').value,phone=document.getElementById('payPhone').value;
-  addLead('اشتراك',name,phone,planName+' '+planPrice+' جنيه، '+m);
-  const text='أهلا، عايز أشترك في وصّل CRM. الاسم: '+name+'، الباقة: '+planName+' ('+planPrice+' جنيه / '+planPeriod+')، طريقة الدفع: '+m;
-  window.open('https://wa.me/201287024899?text='+encodeURIComponent(text),'_blank');
-  return false;
-}
-function trial(e){
-  e.preventDefault();
-  if(trialExpired()){showLock();return false}
-  if(!load('wassal_trial_start',null))save('wassal_trial_start',Date.now());
-  const name=document.getElementById('tName').value,phone=document.getElementById('tPhone').value,job=document.getElementById('tJob').value;
-  const channels=[...document.querySelectorAll('input[name="tch"]:checked')].map(x=>x.value).join('، ');
-  addLead('تجربة',name,phone,job+'، '+channels);
-  enterApp();toast('بدأت تجربتك 7 أيام، أهلا بيك في وصّل');
-  return false;
-}
-
-let convs=[
- {id:1,name:'سارة محمد',channel:'واتساب',unread:2,msgs:[{from:'them',text:'أهلا، عايزة أعرف سعر التوصيل'},{from:'ai',text:'أهلا بيكي. ابعتي منطقتك وأقولك التوصيل على طول.'}]},
- {id:2,name:'أحمد سمير',channel:'ماسنجر',unread:1,msgs:[{from:'them',text:'بكام الباقة الاحترافية؟'}]},
- {id:3,name:'منى علي',channel:'انستجرام',unread:0,msgs:[{from:'them',text:'عندكم حجز بكره؟'},{from:'ai',text:'متاح. تحبي الساعة كام؟'}]},
- {id:4,name:'كريم حسن',channel:'واتساب',unread:0,msgs:[{from:'them',text:'عايز أطلب وأدفع انستاباي'}]}
-];
-let selected=1,filter='الكل',simIndex=0;
-function badgeClass(ch){return ch==='واتساب'?'wa':ch==='ماسنجر'?'ms':'ig'}
-function setFilter(f){filter=f;renderConvs()}
-function renderConvs(){
-  const q=(document.getElementById('searchConv').value||'').trim();
-  document.getElementById('convList').innerHTML=convs
-    .filter(c=>(filter==='الكل'||c.channel===filter)&&c.name.includes(q))
-    .map(c=>'<button class="conv '+(c.id===selected?'active':'')+'" onclick="openConv('+c.id+')"><b>'+c.name+'</b> <span class="badge '+badgeClass(c.channel)+'">'+c.channel+'</span>'+(c.unread?' <span class="badge cm">'+c.unread+'</span>':'')+'<small>'+c.msgs[c.msgs.length-1].text+'</small></button>').join('');
-}
-function current(){return convs.find(c=>c.id===selected)}
-function openConv(id){selected=id;current().unread=0;renderConvs();renderChat()}
-function renderChat(){
-  const c=current();if(!c)return;
-  document.getElementById('chatHead').innerHTML=c.name+' <span class="badge '+badgeClass(c.channel)+'">'+c.channel+'</span>';
-  document.getElementById('chatBox').innerHTML=c.msgs.map(m=>'<div class="bubble '+m.from+'">'+(m.from==='ai'?'<b>رد ذكي: </b>':'')+m.text+'</div>').join('');
-}
-function replyFor(text){
-  text=text||'';
-  if(text.includes('سعر')||text.includes('بكام'))return 'الأسعار تبدأ من 499 جنيه. تحب أبعتلك الباقات كلها؟';
-  if(text.includes('توصيل'))return 'التوصيل متاح النهارده. ابعت العنوان وأحسبهولك على طول.';
-  if(text.includes('حجز')||text.includes('ميعاد'))return 'متاح. اختر اليوم والساعة وأأكدلك الحجز.';
-  if(text.includes('دفع')||text.includes('انستاباي'))return 'متاح انستاباي وكاش وتحويل وكارت. تحب تدفع بإيه؟';
-  if(text.includes('شكرا'))return 'العفو، تحت أمرك في أي وقت.';
-  return 'تمام، وصلتني رسالتك. ابعتلي التفاصيل وأكمل معاك على طول.';
-}
-function sendMsg(){
-  const input=document.getElementById('msgInput'),text=input.value.trim();if(!text)return;
-  current().msgs.push({from:'me',text:text});input.value='';renderChat();renderConvs();
-}
-function quickReply(text){current().msgs.push({from:'me',text:text});renderChat();renderConvs()}
-function suggest(){
-  const msgs=current().msgs.filter(m=>m.from==='them');
-  document.getElementById('msgInput').value=replyFor(msgs.length?msgs[msgs.length-1].text:'');
-}
-function simulate(){
-  const qs=['بكام التوصيل لمدينة نصر؟','عايز أحجز ميعاد بكره','ممكن أدفع فودافون كاش؟','شكرا جدا'];
-  const q=qs[simIndex%qs.length];simIndex++;
-  current().msgs.push({from:'them',text:q});renderChat();renderConvs();
-  if(document.getElementById('autoReply').checked){
-    setTimeout(()=>{current().msgs.push({from:'ai',text:replyFor(q)});renderChat();renderConvs()},700);
+class MiniQuery{
+ constructor(client,table){this.client=client;this.table=table;this.method="GET";this.cols="*";this.filters=[];this.orderBy="";this.limitBy="";this.body=null;this.singleMode="";this.prefer="";}
+ select(cols="*"){this.cols=cols;return this;}
+ eq(col,val){this.filters.push(col+"=eq."+encodeURIComponent(val));return this;}
+ order(col,opt={}){this.orderBy="order="+col+"."+(opt.ascending===false?"desc":"asc");return this;}
+ limit(n){this.limitBy="limit="+n;return this;}
+ maybeSingle(){this.singleMode="maybe";return this;}
+ single(){this.singleMode="single";return this;}
+ insert(body){this.method="POST";this.body=body;this.prefer="return=representation";return this;}
+ update(body){this.method="PATCH";this.body=body;this.prefer="return=representation";return this;}
+ upsert(body,opt={}){this.method="POST";this.body=body;this.prefer="resolution=merge-duplicates,return=representation";if(opt.onConflict)this.filters.push("on_conflict="+opt.onConflict);return this;}
+ async execute(){
+  const q=[];
+  if(this.method==="GET")q.push("select="+encodeURIComponent(this.cols));
+  q.push(...this.filters);
+  if(this.orderBy)q.push(this.orderBy);
+  if(this.limitBy)q.push(this.limitBy);
+  const path="/rest/v1/"+this.table+(q.length?"?"+q.join("&"):"");
+  const res=await this.client.request(path,{method:this.method,body:this.body,prefer:this.prefer});
+  if(res.error)return res;
+  let data=res.data;
+  if(this.singleMode){
+   if(Array.isArray(data))data=data[0]||null;
+   if(this.singleMode==="single"&&!data)return{data:null,error:{message:"مش لاقي البيانات"}};
   }
+  return{data,error:null};
+ }
+ then(resolve,reject){return this.execute().then(resolve,reject);}
+}
+class MiniSupabase{
+ constructor(url,key){this.url=url;this.key=key;this.session=null;this.authCallback=null;
+  try{this.session=JSON.parse(localStorage.getItem("wassal_session")||"null");}catch(e){this.session=null;}
+  const self=this;
+  this.auth={
+   async signUp({email,password,options}){
+    const res=await self.request("/auth/v1/signup",{method:"POST",body:{email,password,data:options?.data||{}},noAuth:true});
+    if(res.error)return{data:{user:null,session:null},error:res.error};
+    const d=res.data||{};
+    const session=d.access_token?{access_token:d.access_token,refresh_token:d.refresh_token,user:d.user,expires_at:Date.now()+((d.expires_in||3600)*1000)}:null;
+    if(session)self.saveSession(session);
+    return{data:{user:d.user||d,session},error:null};
+   },
+   async signInWithPassword({email,password}){
+    const res=await self.request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password},noAuth:true});
+    if(res.error)return{data:{user:null,session:null},error:res.error};
+    const d=res.data;
+    const session={access_token:d.access_token,refresh_token:d.refresh_token,user:d.user,expires_at:Date.now()+((d.expires_in||3600)*1000)};
+    self.saveSession(session);
+    return{data:{user:d.user,session},error:null};
+   },
+   async getSession(){
+    if(self.session&&self.session.expires_at&&self.session.expires_at<Date.now()&&self.session.refresh_token){
+     const res=await self.request("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:self.session.refresh_token},noAuth:true});
+     if(!res.error&&res.data?.access_token){
+      self.saveSession({access_token:res.data.access_token,refresh_token:res.data.refresh_token,user:res.data.user,expires_at:Date.now()+((res.data.expires_in||3600)*1000)});
+     }else self.saveSession(null);
+    }
+    return{data:{session:self.session},error:null};
+   },
+   async signOut(){await self.request("/auth/v1/logout",{method:"POST",body:{}});self.saveSession(null);return{error:null};},
+   onAuthStateChange(cb){self.authCallback=cb;}
+  };
+ }
+ saveSession(session){this.session=session;try{if(session)localStorage.setItem("wassal_session",JSON.stringify(session));else localStorage.removeItem("wassal_session");}catch(e){}}
+ async request(path,opt={}){
+  try{
+   const headers={apikey:this.key,"Content-Type":"application/json"};
+   headers.Authorization="Bearer "+(!opt.noAuth&&this.session?.access_token?this.session.access_token:this.key);
+   if(opt.prefer)headers.Prefer=opt.prefer;
+   const res=await fetch(this.url+path,{method:opt.method||"GET",headers,body:opt.body===null||opt.body===undefined?undefined:JSON.stringify(opt.body)});
+   const text=await res.text();
+   let data=null;try{data=text?JSON.parse(text):null;}catch(e){data=text;}
+   if(!res.ok)return{data:null,error:{message:data?.msg||data?.message||data?.error_description||data?.error||("خطأ "+res.status)}};
+   return{data,error:null};
+  }catch(e){return{data:null,error:{message:"مش قادر أوصل للسيرفر. اتأكد من النت."}};}
+ }
+ from(table){return new MiniQuery(this,table);}
+ async rpc(name,args){return this.request("/rest/v1/rpc/"+name,{method:"POST",body:args||{}});}
+ channel(){return{on(){return this;},subscribe(){return this;}};}
+}
+const sb=new MiniSupabase(SUPABASE_URL,SUPABASE_KEY);
+
+const PLANS=[
+{name:"البداية",monthly:499,yearly:4990,features:["قناة واحدة","رد ذكي أساسي","عملاء وطلبات","تقارير بسيطة"]},
+{name:"النمو",monthly:999,yearly:9990,features:["واتساب وماسنجر وانستجرام","رد على التعليقات","حملات","تحويل لإنسان"]},
+{name:"الاحترافية",monthly:1999,yearly:19990,features:["كل القنوات","أتمتة متقدمة","تقارير كاملة","دعم أولوية"]}];
+const CHANNELS={whatsapp:"واتساب",messenger:"ماسنجر",instagram:"انستجرام",comments:"التعليقات",facebook:"فيسبوك"};
+const PAYMENTS=["InstaPay","Vodafone Cash","Orange Cash","Etisalat Cash","Fawry","Visa/Mastercard","تحويل بنكي"];
+let cycle="monthly",selectedPlan=PLANS[1],user=null,profile=null;
+let workspace=defaultWorkspace(),channels=[],messages=[],comments=[],payments=[],activity=[];
+let admin={profiles:[],channels:[],workspaces:[],messages:[],comments:[],payments:[],activity:[]};
+let tab="overview",adminSelected=null,adminSearch="",adminStatus="all",realtimeStarted=false,authReady=false;
+
+function defaultWorkspace(){return{customers:[],orders:[],campaigns:[],settings:{},knowledge:[],automations:[],templates:[]};}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return Number(v||0).toLocaleString("ar-EG")+" جنيه";}
+function date(v){return v?new Date(v).toLocaleDateString("ar-EG"):"—";}
+function daysLeft(v){return v?Math.ceil((new Date(v)-new Date())/86400000):null;}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4500);}
+function wa(number,text){window.open("https://wa.me/"+number+"?text="+encodeURIComponent(text),"_blank");}
+function waClient(phone,name){let d=String(phone||"").replace(/\D/g,"");if(d.startsWith("0"))d="20"+d.slice(1);else if(!d.startsWith("20"))d="20"+d;wa(d,"أهلاً "+(name||"")+"، بخصوص حسابك في وصّل CRM");}
+function statusInfo(p){
+ if(!p)return{key:"none",label:"غير مسجل",cls:"gray"};
+ if(p.status==="deactivated")return{key:"deactivated",label:"موقوف",cls:"red"};
+ if(p.status==="pending_payment")return{key:"pending_payment",label:"بانتظار التفعيل",cls:"amber"};
+ if(p.status==="trial"&&new Date(p.trial_ends_at)>new Date())return{key:"trial",label:"تجربة",cls:"green"};
+ if(p.status==="active"&&(!p.subscription_ends_at||new Date(p.subscription_ends_at)>new Date()))return{key:"active",label:"مفعّل",cls:"green"};
+ return{key:"expired",label:"منتهي",cls:"red"};
+}
+function canUse(p){const s=statusInfo(p).key;return s==="trial"||s==="active";}
+function planPrice(plan,c=cycle){return c==="yearly"?plan.yearly:plan.monthly;}
+
+function renderTop(){
+ const box=document.getElementById("topActions");
+ if(user&&profile){
+  box.innerHTML=`<span class="badge">${esc(profile.business_name||profile.name||profile.email)}</span>
+  <button class="btn small" onclick="goHome()">الرئيسية</button>
+  <button class="btn small primary" onclick="openMyArea()">${profile.role==="admin"?"الأدمن":"لوحتي"}</button>
+  <button class="btn small" onclick="signOut()">خروج</button>`;
+ }else{
+  box.innerHTML=`<button class="btn small" onclick="showLogin()">دخول</button>
+  <button class="btn small primary" onclick="showTrial()">تجربة 7 أيام</button>`;
+ }
+}
+function goHome(){location.hash="";renderLanding();}
+function openMyArea(){location.hash=profile.role==="admin"?"admin":"dashboard";renderRoute();}
+
+function renderLanding(){
+ renderTop();
+ document.getElementById("app").innerHTML=`
+ <div class="hero"><h1>كل رسايلك في مكان واحد<br>والذكاء يرد عليك</h1>
+ <p>واتساب وماسنجر وانستجرام والتعليقات، من لوحة واحدة سهلة.</p>
+ <div class="toggle"><button class="${cycle==="monthly"?"on":""}" onclick="setCycle('monthly')">شهري</button>
+ <button class="${cycle==="yearly"?"on":""}" onclick="setCycle('yearly')">سنوي</button></div></div>
+ <section><div class="grid">${PLANS.map((p,i)=>`
+  <div class="card plan ${selectedPlan.name===p.name?"selected":""}" onclick="selectPlan(${i})">
+  ${i===1?'<span class="badge">الأكثر اختياراً</span>':""}<h2>${p.name}</h2>
+  <div class="price">${money(planPrice(p))}</div><p class="muted">${cycle==="monthly"?"كل شهر":"كل سنة"}</p>
+  ${p.features.map(f=>`<p>✓ ${f}</p>`).join("")}
+  <button class="btn primary" style="width:100%" onclick="event.stopPropagation();selectPlan(${i});showSubscribe()">اشترك</button>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="event.stopPropagation();selectPlan(${i});showTrial()">جرّب 7 أيام</button></div>`).join("")}
+ </div></section>
+ <section class="features"><h2 class="section-title">هتعمل إيه؟</h2><div class="grid">
+ <div class="card">💬 صندوق موحد لكل الرسايل</div><div class="card">🤖 رد ذكي من أسعارك وخدماتك</div>
+ <div class="card">👥 عملاء وطلبات وحملات</div><div class="card">📊 تقارير واضحة من غير تعقيد</div></div></section>
+ <section id="linking"><h2 class="section-title">ربط القنوات والـ API</h2>
+ <div class="card"><p>الربط بيتم مع الدعم عشان حساباتك تتظبط صح. اختار القناة وهنستلم طلبك في الأدمن.</p>
+ <div class="flex">${["whatsapp","messenger","instagram","comments"].map(ch=>`<button class="btn" onclick="requestLink('${ch}')">${CHANNELS[ch]}</button>`).join("")}</div></div></section>
+ <footer class="flex between muted"><span>وصّل CRM</span><a href="#admin">دخول الأدمن</a></footer>`;
+}
+function setCycle(c){cycle=c;renderLanding();}
+function selectPlan(i){selectedPlan=PLANS[i];renderLanding();}
+function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modal").classList.add("open");}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+function channelChecks(){return `<label>القنوات اللي عايزها</label><div class="checks">${["whatsapp","messenger","instagram","comments"].map(ch=>`<label><input type="checkbox" name="channels" value="${ch}" ${ch==="whatsapp"?"checked":""}>${CHANNELS[ch]}</label>`).join("")}</div>`;}
+
+function showTrial(){
+ openModal(`<h2>تجربة 7 أيام</h2><p class="muted">باقة ${selectedPlan.name}، ${cycle==="monthly"?"شهري":"سنوي"}</p>
+ <form onsubmit="signup(event,'trial')"><label>اسمك أو اسم النشاط</label><input name="name" required>
+ <div class="row"><div><label>رقم واتساب</label><input name="phone" required inputmode="tel"></div>
+ <div><label>نوع النشاط</label><input name="type" placeholder="مطعم، متجر، عيادة..."></div></div>
+ <label>الإيميل</label><input name="email" type="email" required>
+ <label>كلمة السر</label><input name="password" type="password" required minlength="6">
+ ${channelChecks()}<button class="btn primary" style="width:100%;margin-top:18px">ابدأ التجربة</button></form>`);
+}
+function showLogin(){
+ openModal(`<h2>دخول العميل</h2><form onsubmit="login(event,false)">
+ <label>الإيميل</label><input name="email" type="email" required>
+ <label>كلمة السر</label><input name="password" type="password" required>
+ <button class="btn primary" style="width:100%;margin-top:18px">دخول</button></form>`);
+}
+function showAdminLogin(){
+ openModal(`<div style="text-align:center"><div style="font-size:52px">🛡️</div><h2>دخول الأدمن</h2>
+ <p class="muted">الإيميل والباسورد بتوع صاحب الموقع بس.</p></div>
+ <form onsubmit="login(event,true)"><label>إيميل الأدمن</label><input name="email" type="email" required autocomplete="username">
+ <label>باسورد الأدمن</label><input name="password" type="password" required autocomplete="current-password">
+ <button class="btn primary" style="width:100%;margin-top:18px">دخول الأدمن</button></form>`);
+}
+function showSubscribe(){
+ if(user&&profile){
+  openModal(`<h2>اشتراك ${selectedPlan.name}</h2><p class="price">${money(planPrice(selectedPlan))}</p>
+  <form onsubmit="subscribeLogged(event)"><label>طريقة الدفع</label>
+  <select name="payment">${PAYMENTS.map(p=>`<option>${p}</option>`).join("")}</select>
+  <button class="btn primary" style="width:100%;margin-top:18px">تأكيد وفتح واتساب</button></form>`);
+  return;
+ }
+ openModal(`<h2>اشتراك ${selectedPlan.name}</h2><p class="muted">${money(planPrice(selectedPlan))}، ${cycle==="monthly"?"شهري":"سنوي"}</p>
+ <form onsubmit="signup(event,'subscribe')"><label>اسمك أو اسم النشاط</label><input name="name" required>
+ <div class="row"><div><label>رقم واتساب</label><input name="phone" required></div><div><label>نوع النشاط</label><input name="type"></div></div>
+ <label>الإيميل</label><input name="email" type="email" required>
+ <label>كلمة السر</label><input name="password" type="password" required minlength="6">
+ <label>طريقة الدفع</label><select name="payment">${PAYMENTS.map(p=>`<option>${p}</option>`).join("")}</select>
+ ${channelChecks()}<button class="btn primary" style="width:100%;margin-top:18px">اشترك وافتح واتساب</button></form>`);
 }
 
-let comments=[
- {name:'هبة',channel:'انستجرام',text:'السعر كام؟',reply:'',hidden:false},
- {name:'محمود',channel:'فيسبوك',text:'في توصيل للمحافظات؟',reply:'',hidden:false},
- {name:'نور',channel:'انستجرام',text:'شكلها حلوة أوي',reply:'',hidden:false}
-];
-function renderComments(){
-  document.getElementById('commentList').innerHTML=comments.map((c,i)=>c.hidden?'':'<div class="box" style="margin:12px 0"><b>'+c.name+'</b> <span class="badge cm">'+c.channel+'</span><p>'+c.text+'</p>'+(c.reply?'<div class="bubble ai"><b>رد ذكي: </b>'+c.reply+'</div>':'')+'<button class="btn small" onclick="replyComment('+i+')">رد ذكي</button> <button class="btn light small" onclick="hideComment('+i+')">إخفاء</button></div>').join('');
+async function signup(e,intent){
+ e.preventDefault();const f=new FormData(e.target);
+ const data={name:f.get("name"),business_name:f.get("name"),phone:f.get("phone"),business_type:f.get("type")||"",
+ channels:f.getAll("channels"),intent,plan:selectedPlan.name,billing_cycle:cycle,
+ price:String(planPrice(selectedPlan)),payment_method:f.get("payment")||""};
+ const {data:res,error}=await sb.auth.signUp({email:f.get("email"),password:f.get("password"),options:{data}});
+ if(error){toast(error.message);return;}
+ closeModal();
+ if(intent==="subscribe")wa(OWNER_WHATSAPP,`عايز أشترك في وصّل CRM\nالنشاط: ${data.business_name}\nرقمي: ${data.phone}\nالإيميل: ${f.get("email")}\nالباقة: ${selectedPlan.name} ${cycle==="monthly"?"شهري":"سنوي"}\nالسعر: ${money(planPrice(selectedPlan))}\nالدفع: ${data.payment_method}`);
+ if(!res.session){toast("الحساب اتعمل. أكد الإيميل وبعدين سجل دخول.");renderLanding();return;}
+ await loadMe();openMyArea();
 }
-function replyComment(i){comments[i].reply=replyFor(comments[i].text);renderComments();toast('اترد على التعليق')}
-function hideComment(i){comments[i].hidden=true;renderComments()}
-
-let customers=load('wassal_customers',[
- {name:'سارة محمد',phone:'01000000001',channel:'واتساب',status:'دائم'},
- {name:'أحمد سمير',phone:'01000000002',channel:'ماسنجر',status:'جديد'}
-]);
-function renderCustomers(){
-  document.getElementById('customerRows').innerHTML=customers.map(c=>'<tr><td>'+c.name+'</td><td>'+c.phone+'</td><td>'+c.channel+'</td><td>'+c.status+'</td></tr>').join('');
-  updateStats();
+async function login(e,adminLogin){
+ e.preventDefault();const f=new FormData(e.target);
+ const {error}=await sb.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});
+ if(error){toast("الإيميل أو الباسورد غلط.");return;}
+ closeModal();await loadMe();
+ if(adminLogin){
+  if(profile&&profile.role==="admin"){location.hash="admin";renderAdmin();}
+  else{location.hash="admin";renderAdminGate();}
+ }else openMyArea();
 }
-function addCustomer(e){
-  e.preventDefault();
-  customers.push({name:document.getElementById('cName').value,phone:document.getElementById('cPhone').value,channel:document.getElementById('cChannel').value,status:'جديد'});
-  save('wassal_customers',customers);renderCustomers();e.target.reset();toast('اتضاف العميل');return false;
+async function signOut(){await sb.auth.signOut();user=null;profile=null;location.hash="";renderLanding();}
+async function subscribeLogged(e){
+ e.preventDefault();const payment=new FormData(e.target).get("payment");
+ const {error}=await sb.rpc("request_subscription",{p_plan:selectedPlan.name,p_billing_cycle:cycle,p_price:planPrice(selectedPlan),p_payment_method:payment});
+ if(error){toast(error.message);return;}
+ closeModal();await loadMe();
+ wa(OWNER_WHATSAPP,`عايز أشترك في وصّل CRM\nالنشاط: ${profile.business_name}\nرقمي: ${profile.phone}\nالإيميل: ${profile.email}\nالباقة: ${selectedPlan.name} ${cycle==="monthly"?"شهري":"سنوي"}\nالسعر: ${money(planPrice(selectedPlan))}\nالدفع: ${payment}`);
+ renderRoute();
 }
-
-let orders=load('wassal_orders',[
- {id:'#101',customer:'سارة محمد',item:'باقة احترافية',total:999,status:'جديد'},
- {id:'#102',customer:'كريم حسن',item:'باقة أساسية',total:499,status:'بيتجهز'}
-]);
-function renderOrders(){
-  document.getElementById('orderRows').innerHTML=orders.map((o,i)=>'<tr><td>'+o.id+'</td><td>'+o.customer+'</td><td>'+o.item+'</td><td>'+o.total+'</td><td><select onchange="updateStatus('+i+',this.value)">'+['جديد','بيتجهز','اتشحن','تم'].map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('');
-  updateStats();
-}
-function addOrder(e){
-  e.preventDefault();
-  orders.push({id:'#'+(103+orders.length),customer:document.getElementById('oCustomer').value,item:document.getElementById('oItem').value,total:Number(document.getElementById('oTotal').value),status:'جديد'});
-  save('wassal_orders',orders);renderOrders();e.target.reset();toast('اتضاف الطلب');return false;
-}
-function updateStatus(i,value){orders[i].status=value;save('wassal_orders',orders);updateStats();toast('اتحدثت حالة الطلب')}
-
-function sendCampaign(e){
-  e.preventDefault();
-  const n=Number(document.getElementById('campAudience').value);
-  const box=document.getElementById('campResult');box.classList.remove('hidden');
-  box.innerHTML='<h3>'+document.getElementById('campTitle').value+'</h3><p>اتبعتت على '+document.getElementById('campChannel').value+' لعدد '+n+'</p><p>اتفتحت: '+Math.round(n*.72)+'، ردود: '+Math.round(n*.18)+'</p>';
-  toast('الحملة اتبعتت');return false;
+async function requestLink(channel){
+ if(!user){toast("سجل أو ابدأ التجربة الأول عشان طلب الربط يظهر باسمك.");showTrial();return;}
+ const {error}=await sb.rpc("request_channel_link",{p_channel:channel});
+ if(error){toast(error.message);return;}
+ await loadMe();
+ wa(OWNER_WHATSAPP,`عايز أربط ${CHANNELS[channel]} في وصّل CRM\nالنشاط: ${profile.business_name}\nرقمي: ${profile.phone}\nالإيميل: ${profile.email}`);
+ renderRoute();
 }
 
-function saveSettings(e){
-  e.preventDefault();
-  const s={biz:document.getElementById('bizName').value,tone:document.getElementById('tone').value,welcome:document.getElementById('welcome').value,hours:document.getElementById('hours').value};
-  save('wassal_settings',s);document.getElementById('appBiz').textContent=s.biz;toast('اتحفظت الإعدادات');return false;
+async function loadMe(){
+ const {data:{session}}=await sb.auth.getSession();
+ user=session?.user||null;profile=null;
+ if(!user){authReady=true;renderTop();return;}
+ let result=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(!result.data&&!result.error){await new Promise(r=>setTimeout(r,700));result=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();}
+ if(result.error||!result.data){authReady=true;toast("مش قادر أقرأ حسابك من السيرفر.");return;}
+ profile=result.data;
+ await sb.rpc("touch_last_seen");
+ if(profile.role==="admin")await loadAdmin();
+ else{
+  const [w,c,m,cm,p,a]=await Promise.all([
+   sb.from("client_workspace").select("*").eq("client_id",user.id).maybeSingle(),
+   sb.from("channel_links").select("*").eq("client_id",user.id),
+   sb.from("messages").select("*").eq("client_id",user.id).order("created_at",{ascending:false}),
+   sb.from("comments").select("*").eq("client_id",user.id).order("created_at",{ascending:false}),
+   sb.from("payments").select("*").eq("client_id",user.id).order("created_at",{ascending:false}),
+   sb.from("activity_log").select("*").eq("client_id",user.id).order("created_at",{ascending:false}).limit(50)]);
+  workspace={...defaultWorkspace(),...(w.data?.data||{})};
+  channels=c.data||[];messages=m.data||[];comments=cm.data||[];payments=p.data||[];activity=a.data||[];
+ }
+ authReady=true;startRealtime();renderTop();
 }
-function loadSettings(){
-  const s=load('wassal_settings',null);if(!s)return;
-  document.getElementById('bizName').value=s.biz||'';document.getElementById('tone').value=s.tone||'ودود';
-  document.getElementById('welcome').value=s.welcome||'';document.getElementById('hours').value=s.hours||'';
-  document.getElementById('appBiz').textContent=s.biz||'';
+async function loadAdmin(){
+ const [p,c,w,m,cm,pay,a]=await Promise.all([
+  sb.from("profiles").select("*").order("created_at",{ascending:false}),
+  sb.from("channel_links").select("*").order("requested_at",{ascending:false}),
+  sb.from("client_workspace").select("*"),
+  sb.from("messages").select("*").order("created_at",{ascending:false}),
+  sb.from("comments").select("*").order("created_at",{ascending:false}),
+  sb.from("payments").select("*").order("created_at",{ascending:false}),
+  sb.from("activity_log").select("*").order("created_at",{ascending:false}).limit(100)]);
+ admin={profiles:p.data||[],channels:c.data||[],workspaces:w.data||[],messages:m.data||[],comments:cm.data||[],payments:pay.data||[],activity:a.data||[]};
 }
-function renderLeads(){
-  document.getElementById('leadRows').innerHTML=leads.length?leads.map(l=>'<tr><td>'+l.type+'</td><td>'+l.name+'</td><td>'+l.phone+'</td><td>'+l.detail+'</td></tr>').join(''):'<tr><td colspan="4">لسه مفيش طلبات</td></tr>';
+function startRealtime(){
+ if(realtimeStarted)return;realtimeStarted=true;
+ sb.channel("wassal-live").on("postgres_changes",{event:"*",schema:"public"},async()=>{await loadMe();renderRoute();}).subscribe();
+ setInterval(async()=>{if(user&&!document.querySelector("input:focus,textarea:focus,select:focus")){await loadMe();renderRoute();}},20000);
+ window.addEventListener("focus",async()=>{if(user){await loadMe();renderRoute();}});
 }
-function updateStats(){
-  document.getElementById('statConvs').textContent=convs.length;
-  document.getElementById('miniConvs').textContent=convs.length;
-  document.getElementById('statCustomers').textContent=customers.length;
-  document.getElementById('statOrders').textContent=orders.length;
-  document.getElementById('statSales').textContent=orders.reduce((a,o)=>a+Number(o.total||0),0);
+function renderRoute(){
+ renderTop();
+ if(!authReady&&(location.hash==="#admin"||location.hash==="#dashboard")){
+  document.getElementById("app").innerHTML=`<div class="card lock"><div class="big">⏳</div><h1>بنتأكد من حسابك</h1><p class="muted">ثواني...</p></div>`;
+  return;
+ }
+ if(location.hash==="#admin")return renderAdminGate();
+ if(location.hash==="#dashboard")return renderDashboard();
+ renderLanding();
+}
+window.addEventListener("hashchange",renderRoute);
+
+function sideButton(key,label){return `<button class="btn ${tab===key?"on":""}" onclick="tab='${key}';renderDashboard()">${label}</button>`;}
+function empty(icon,title,text){return `<div class="card empty"><div class="big">${icon}</div><h3>${title}</h3><p>${text}</p></div>`;}
+function channelStatusList(list){
+ const map={not_requested:["لسه ما طلبش","gray"],pending:["طلب الربط وصل","amber"],linked:["مربوطة","green"],disconnected:["مفصولة","red"]};
+ if(!list.length)return `<p class="muted">لسه مفيش قنوات مختارة.</p>`;
+ return `<div class="list">${list.map(c=>`<div class="item flex between"><b>${CHANNELS[c.channel]||c.channel}</b><span class="badge ${map[c.status][1]}">${map[c.status][0]}</span></div>`).join("")}</div>`;
+}
+function renderDashboard(){
+ if(!user){renderLanding();showLogin();return;}
+ if(profile.role==="admin"){location.hash="admin";return renderAdminGate();}
+ const st=statusInfo(profile);
+ if(!canUse(profile)){
+  document.getElementById("app").innerHTML=`<div class="card lock"><div class="big">🔒</div>
+  <h1>${st.key==="pending_payment"?"بانتظار التفعيل":st.key==="deactivated"?"الحساب موقوف":"انتهت الفترة"}</h1>
+  <p class="muted">باقة ${esc(profile.plan)}، الحالة ${st.label}</p>
+  <button class="btn primary" onclick="goHome()">شوف الباقات واشترك</button>
+  <button class="btn green" onclick="wa('${OWNER_WHATSAPP}','محتاج دعم في حساب وصّل CRM، إيميلي ${esc(profile.email)}')">كلم الدعم واتساب</button></div>`;
+  return;
+ }
+ const end=st.key==="trial"?profile.trial_ends_at:profile.subscription_ends_at;
+ let body="";
+ if(tab==="overview"){
+  const total=workspace.orders.reduce((s,o)=>s+Number(o.total||0),0);
+  body=`<div class="kpis"><div class="card kpi"><span class="muted">رسايل</span><b>${messages.length}</b></div>
+  <div class="card kpi"><span class="muted">تعليقات</span><b>${comments.length}</b></div>
+  <div class="card kpi"><span class="muted">عملاء</span><b>${workspace.customers.length}</b></div>
+  <div class="card kpi"><span class="muted">طلبات</span><b>${workspace.orders.length}</b><span>${money(total)}</span></div></div>
+  <div class="card" style="margin-top:18px"><h3>حالة القنوات</h3>${channelStatusList(channels)}</div>`;
+ }
+ if(tab==="inbox")body=messages.length?`<div class="list">${messages.map(m=>`<div class="item flex between"><div><b>${esc(m.customer_name||m.customer_phone||"عميل")}</b> <span class="badge">${CHANNELS[m.channel]||m.channel}</span><p>${esc(m.body)}</p><small class="muted">${date(m.created_at)}</small></div>${m.is_read?"":`<button class="btn small" onclick="markRead('messages','${m.id}')">اتقرت</button>`}</div>`).join("")}</div>`:empty("💬","لسه مفيش رسايل","الرسايل هتظهر هنا بعد ربط القناة الحقيقي.");
+ if(tab==="comments")body=comments.length?`<div class="list">${comments.map(m=>`<div class="item flex between"><div><b>${esc(m.customer_name||"عميل")}</b><p>${esc(m.body)}</p>${m.reply_body?`<p class="muted">الرد: ${esc(m.reply_body)}</p>`:""}</div>${m.is_read?"":`<button class="btn small" onclick="markRead('comments','${m.id}')">اتقرت</button>`}</div>`).join("")}</div>`:empty("💭","لسه مفيش تعليقات","التعليقات هتظهر هنا بعد الربط الحقيقي.");
+ if(tab==="customers")body=`<form class="card" onsubmit="addCustomer(event)"><h3>عميل جديد</h3><div class="row"><input name="name" placeholder="الاسم" required><input name="phone" placeholder="رقم الواتساب"></div><button class="btn primary" style="margin-top:12px">إضافة</button></form>
+ <div class="list" style="margin-top:16px">${workspace.customers.map((c,i)=>`<div class="item flex between"><span><b>${esc(c.name)}</b><br><span class="muted">${esc(c.phone||"")}</span></span><button class="btn small red" onclick="deleteWorkspaceItem('customers',${i})">حذف</button></div>`).join("")||empty("👥","لسه مفيش عملاء","ضيف عميل أو استنى رسايل الربط.")}</div>`;
+ if(tab==="orders")body=`<form class="card" onsubmit="addOrder(event)"><h3>طلب جديد</h3><div class="row"><input name="customer" placeholder="العميل" required><input name="total" type="number" min="0" placeholder="الإجمالي" required></div><label>الطلب</label><input name="items" placeholder="تفاصيل الطلب"><button class="btn primary" style="margin-top:12px">إضافة</button></form>
+ <div class="list" style="margin-top:16px">${workspace.orders.map((o,i)=>`<div class="item flex between"><span><b>${esc(o.customer)}</b>، ${money(o.total)}<br><span class="muted">${esc(o.items||"")}، ${esc(o.status||"جديد")}</span></span><button class="btn small red" onclick="deleteWorkspaceItem('orders',${i})">حذف</button></div>`).join("")||empty("🧾","لسه مفيش طلبات","الطلبات هتظهر هنا.")}</div>`;
+ if(tab==="campaigns")body=`<form class="card" onsubmit="addCampaign(event)"><h3>حملة جديدة</h3><input name="name" placeholder="اسم الحملة" required><label>نص الرسالة</label><textarea name="body" required></textarea><button class="btn primary">حفظ كمسودة</button><p class="muted">الإرسال الحقيقي بعد ربط القناة واعتماد القالب.</p></form>
+ <div class="list" style="margin-top:16px">${workspace.campaigns.map((c,i)=>`<div class="item flex between"><span><b>${esc(c.name)}</b><br>${esc(c.body)}<br><span class="badge amber">${esc(c.status||"مسودة")}</span></span><button class="btn small red" onclick="deleteWorkspaceItem('campaigns',${i})">حذف</button></div>`).join("")}</div>`;
+ if(tab==="reports"){
+  const total=workspace.orders.reduce((s,o)=>s+Number(o.total||0),0);
+  body=`<div class="kpis"><div class="card kpi"><span class="muted">إجمالي الطلبات</span><b>${money(total)}</b></div>
+  <div class="card kpi"><span class="muted">رسايل غير مقروءة</span><b>${messages.filter(m=>!m.is_read).length}</b></div>
+  <div class="card kpi"><span class="muted">تعليقات غير مقروءة</span><b>${comments.filter(m=>!m.is_read).length}</b></div>
+  <div class="card kpi"><span class="muted">حملات</span><b>${workspace.campaigns.length}</b></div></div>`;
+ }
+ if(tab==="settings"){
+  const s=workspace.settings||{};
+  body=`<form class="card" onsubmit="saveSettings(event)"><h3>بيانات النشاط والذكاء</h3>
+  <div class="row"><div><label>اسم النشاط</label><input name="business" value="${esc(profile.business_name)}"></div><div><label>رقم واتساب</label><input name="phone" value="${esc(profile.phone)}"></div></div>
+  <div class="row"><div><label>نوع النشاط</label><input name="type" value="${esc(profile.business_type)}"></div><div><label>نبرة الرد</label><input name="tone" value="${esc(s.tone||"ودود مصري")}"></div></div>
+  <label>مواعيد الشغل</label><input name="hours" value="${esc(s.hours||"")}">
+  <label>رسالة الترحيب</label><textarea name="welcome">${esc(s.welcome||"")}</textarea>
+  <label>قاعدة التحويل لإنسان</label><textarea name="handoff">${esc(s.handoff||"الشكاوى والأسئلة غير المعروفة")}</textarea>
+  <label class="flex"><input type="checkbox" name="auto" style="width:auto" ${s.auto!==false?"checked":""}> الرد التلقائي شغال</label>
+  <button class="btn primary">حفظ</button></form>
+  <form class="card" style="margin-top:16px" onsubmit="addKnowledge(event)"><h3>معلومة للذكاء</h3><input name="title" placeholder="العنوان، مثال: سعر المنتج" required><label>التفاصيل</label><textarea name="body" required></textarea><button class="btn primary">إضافة</button></form>
+  <div class="list" style="margin-top:16px">${workspace.knowledge.map((k,i)=>`<div class="item flex between"><span><b>${esc(k.title)}</b><br>${esc(k.body)}</span><button class="btn small red" onclick="deleteWorkspaceItem('knowledge',${i})">حذف</button></div>`).join("")}</div>`;
+ }
+ if(tab==="linking")body=`<div class="card"><h3>ربط القنوات والـ API</h3><p class="muted">اطلب الربط وهيظهر عند الأدمن، وكمل مع الدعم على واتساب.</p>${channelStatusList(channels)}
+ <div class="flex" style="margin-top:16px">${["whatsapp","messenger","instagram","comments"].map(ch=>`<button class="btn" onclick="requestLink('${ch}')">اطلب ربط ${CHANNELS[ch]}</button>`).join("")}</div></div>`;
+
+ document.getElementById("app").innerHTML=`
+ <div class="flex between"><div><h1 style="margin:0">${esc(profile.business_name||profile.name)}</h1>
+ <p class="muted">باقة ${esc(profile.plan)}، <span class="badge ${st.cls}">${st.label}</span>${end?`، باقي ${Math.max(daysLeft(end),0)} يوم لحد ${date(end)}`:""}</p></div>
+ <button class="btn primary" onclick="goHome()">ترقية أو اشتراك</button></div>
+ <div class="layout"><aside class="card side">
+ ${sideButton("overview","نظرة عامة")}${sideButton("inbox","الرسايل")}${sideButton("comments","التعليقات")}
+ ${sideButton("customers","العملاء")}${sideButton("orders","الطلبات")}${sideButton("campaigns","الحملات")}
+ ${sideButton("reports","التقارير")}${sideButton("settings","الإعدادات والذكاء")}${sideButton("linking","الربط والـ API")}
+ </aside><main>${body}</main></div>`;
+}
+async function markRead(table,id){await sb.from(table).update({is_read:true}).eq("id",id);await loadMe();renderDashboard();}
+async function saveWorkspace(){
+ const {error}=await sb.from("client_workspace").upsert({client_id:user.id,data:workspace},{onConflict:"client_id"});
+ if(error)toast(error.message);else toast("اتحفظ على السيرفر");
+}
+async function addCustomer(e){e.preventDefault();const f=new FormData(e.target);workspace.customers.unshift({name:f.get("name"),phone:f.get("phone"),created_at:new Date().toISOString()});await saveWorkspace();renderDashboard();}
+async function addOrder(e){e.preventDefault();const f=new FormData(e.target);workspace.orders.unshift({customer:f.get("customer"),total:Number(f.get("total")),items:f.get("items"),status:"جديد",created_at:new Date().toISOString()});await saveWorkspace();renderDashboard();}
+async function addCampaign(e){e.preventDefault();const f=new FormData(e.target);workspace.campaigns.unshift({name:f.get("name"),body:f.get("body"),status:"مسودة / بانتظار الربط",created_at:new Date().toISOString()});await saveWorkspace();renderDashboard();}
+async function addKnowledge(e){e.preventDefault();const f=new FormData(e.target);workspace.knowledge.unshift({title:f.get("title"),body:f.get("body")});await saveWorkspace();renderDashboard();}
+async function deleteWorkspaceItem(key,i){workspace[key].splice(i,1);await saveWorkspace();renderDashboard();}
+async function saveSettings(e){
+ e.preventDefault();const f=new FormData(e.target);
+ workspace.settings={tone:f.get("tone"),hours:f.get("hours"),welcome:f.get("welcome"),handoff:f.get("handoff"),auto:!!f.get("auto")};
+ const {error}=await sb.rpc("update_my_business",{p_name:profile.name,p_business_name:f.get("business"),p_phone:f.get("phone"),p_business_type:f.get("type")});
+ if(error){toast(error.message);return;}
+ await saveWorkspace();await loadMe();renderDashboard();
 }
 
-document.addEventListener('click',function(e){
-  const dot=document.createElement('span');dot.className='click-dot';
-  dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
-  document.body.appendChild(dot);setTimeout(()=>dot.remove(),520);
-  const btn=e.target.closest('.btn');if(!btn)return;
-  const r=btn.getBoundingClientRect(),rip=document.createElement('span');
-  rip.className='ripple';
-  const size=Math.max(r.width,r.height);
-  rip.style.width=rip.style.height=size+'px';
-  rip.style.left=(e.clientX-r.left-size/2)+'px';
-  rip.style.top=(e.clientY-r.top-size/2)+'px';
-  btn.appendChild(rip);setTimeout(()=>rip.remove(),580);
-});
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add('show')});
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-updatePrices();renderConvs();renderChat();renderComments();renderCustomers();renderOrders();renderLeads();loadSettings();updateStats();updateTrialBadge();
+function renderAdminGate(){
+ if(!user){
+  document.getElementById("app").innerHTML=`<div class="card lock"><div class="big">🛡️</div><h1>الأدمن مقفول</h1>
+  <p class="muted">لازم إيميل وباسورد الأدمن عشان تدخل.</p>
+  <button class="btn primary" onclick="showAdminLogin()">دخول الأدمن</button></div>`;
+  return;
+ }
+ if(!profile||profile.role!=="admin"){
+  document.getElementById("app").innerHTML=`<div class="card lock"><div class="big">⛔</div><h1>الحساب ده مش أدمن</h1>
+  <p class="muted">انت داخل بحساب عميل: ${esc(profile?.email||"")}. حساب العميل ما يقدرش يفتح الأدمن.</p>
+  <button class="btn" onclick="openMyArea()">روح للوحتي</button>
+  <button class="btn primary" onclick="signOut()">خروج ودخول بحساب الأدمن</button></div>`;
+  return;
+ }
+ renderAdmin();
+}
+function clientChannels(id){return admin.channels.filter(c=>c.client_id===id);}
+function clientWorkspace(id){const w=admin.workspaces.find(x=>x.client_id===id);return{...defaultWorkspace(),...(w?.data||{})};}
+function renderAdmin(){
+ const clients=admin.profiles.filter(p=>p.role==="client");
+ const count=k=>clients.filter(p=>statusInfo(p).key===k).length;
+ const pendingLinks=admin.channels.filter(c=>c.status==="pending");
+ const revenue=clients.filter(p=>statusInfo(p).key==="active").reduce((s,p)=>s+(p.billing_cycle==="yearly"?Number(p.price||0)/12:Number(p.price||0)),0);
+ document.getElementById("app").innerHTML=`
+ <div class="flex between"><div><h1 style="margin:0">أدمن وصّل</h1><p class="muted">داخل بإيميل الأدمن: ${esc(profile.email)}. كل عميل يسجل من أي مكان يظهر هنا.</p></div>
+ <div class="flex"><button class="btn" onclick="exportClients()">تصدير العملاء</button><button class="btn primary" onclick="refreshAdmin()">تحديث</button></div></div>
+ <div class="kpis">
+ <div class="card kpi"><span class="muted">كل العملاء</span><b>${clients.length}</b></div>
+ <div class="card kpi"><span class="muted">تجربة</span><b>${count("trial")}</b></div>
+ <div class="card kpi"><span class="muted">مفعّلين</span><b>${count("active")}</b></div>
+ <div class="card kpi"><span class="muted">بانتظار دفع</span><b>${count("pending_payment")}</b></div>
+ <div class="card kpi"><span class="muted">طلبات ربط</span><b>${pendingLinks.length}</b></div>
+ <div class="card kpi"><span class="muted">دخل شهري متوقع</span><b>${money(revenue)}</b></div></div>
+ <section><div class="card"><div class="row">
+ <input placeholder="دور بالاسم أو الرقم أو الإيميل" value="${esc(adminSearch)}" oninput="adminSearch=this.value;renderAdminTable()">
+ <select onchange="adminStatus=this.value;renderAdminTable()"><option value="all">كل الحالات</option>
+ ${[["trial","تجربة"],["active","مفعّل"],["pending_payment","بانتظار دفع"],["expired","منتهي"],["deactivated","موقوف"]].map(x=>`<option value="${x[0]}" ${adminStatus===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select>
+ </div></div><div id="adminTable" style="margin-top:16px"></div></section>
+ <div id="adminDetail"></div>
+ <section><h2 class="section-title">طلبات الربط</h2><div class="list">
+ ${pendingLinks.map(c=>{const p=admin.profiles.find(x=>x.id===c.client_id);return `<div class="item flex between"><span><b>${esc(p?.business_name||p?.name||"عميل")}</b>، ${CHANNELS[c.channel]}<br><span class="muted">${esc(p?.phone||"")}، ${date(c.requested_at)}</span></span><button class="btn small" onclick="selectClient('${c.client_id}')">افتح العميل</button></div>`;}).join("")||empty("🔗","مفيش طلبات ربط","أي طلب ربط من عميل هيظهر هنا.")}
+ </div></section>
+ <section><h2 class="section-title">آخر النشاط</h2><div class="list">
+ ${admin.activity.slice(0,30).map(a=>{const p=admin.profiles.find(x=>x.id===a.client_id);return `<div class="item"><b>${esc(p?.business_name||p?.name||"النظام")}</b>، ${esc(a.action)}<br><small class="muted">${new Date(a.created_at).toLocaleString("ar-EG")}</small></div>`;}).join("")}
+ </div></section>`;
+ renderAdminTable();if(adminSelected)renderAdminDetail();
+}
+function filteredClients(){
+ return admin.profiles.filter(p=>p.role==="client")
+ .filter(p=>adminStatus==="all"||statusInfo(p).key===adminStatus)
+ .filter(p=>JSON.stringify(p).toLowerCase().includes(adminSearch.toLowerCase()));
+}
+function renderAdminTable(){
+ const box=document.getElementById("adminTable");if(!box)return;
+ const rows=filteredClients();
+ box.innerHTML=`<div class="tablebox"><table><thead><tr><th>العميل</th><th>الباقة</th><th>الحالة</th><th>الانتهاء</th><th>القنوات</th><th>آخر ظهور</th><th></th></tr></thead><tbody>
+ ${rows.map(p=>{const st=statusInfo(p);const end=st.key==="trial"?p.trial_ends_at:p.subscription_ends_at;return `<tr>
+ <td><b>${esc(p.business_name||p.name)}</b><br><span class="muted">${esc(p.phone)}<br>${esc(p.email)}</span></td>
+ <td>${esc(p.plan)}<br>${p.billing_cycle==="yearly"?"سنوي":"شهري"}، ${money(p.price)}</td>
+ <td><span class="badge ${st.cls}">${st.label}</span></td>
+ <td>${date(end)}${end?`<br><span class="muted">باقي ${Math.max(daysLeft(end),0)} يوم</span>`:""}</td>
+ <td>${clientChannels(p.id).map(c=>`${CHANNELS[c.channel]}: ${c.status}`).join("<br>")||"—"}</td>
+ <td>${date(p.last_seen_at)}</td><td><button class="btn small primary" onclick="selectClient('${p.id}')">تحكم</button></td></tr>`;}).join("")}
+ </tbody></table></div>${rows.length?"":empty("👥","لسه مفيش عملاء","أول عميل يسجل هيظهر هنا على طول.")}`;
+}
+function selectClient(id){adminSelected=id;renderAdminDetail();document.getElementById("adminDetail").scrollIntoView({behavior:"smooth"});}
+function inputDate(v){return v?new Date(v).toISOString().slice(0,10):"";}
+function renderAdminDetail(){
+ const p=admin.profiles.find(x=>x.id===adminSelected);const box=document.getElementById("adminDetail");
+ if(!p||!box)return;
+ const w=clientWorkspace(p.id),ch=clientChannels(p.id);
+ const msgs=admin.messages.filter(x=>x.client_id===p.id),cms=admin.comments.filter(x=>x.client_id===p.id);
+ const pays=admin.payments.filter(x=>x.client_id===p.id),acts=admin.activity.filter(x=>x.client_id===p.id);
+ box.innerHTML=`<section class="card"><div class="flex between"><div><h2 style="margin:0">${esc(p.business_name||p.name)}</h2>
+ <p class="muted">${esc(p.name)}، ${esc(p.business_type)}، ${esc(p.email)}، ${esc(p.phone)}، سجل ${date(p.created_at)}</p></div>
+ <div class="flex"><button class="btn green" onclick="waClient('${esc(p.phone)}','${esc(p.name)}')">واتساب العميل</button>
+ <button class="btn red" onclick="deleteClient('${p.id}')">حذف العميل</button></div></div>
+ <form onsubmit="saveAdminClient(event,'${p.id}')">
+ <div class="row"><div><label>الحالة</label><select name="status">
+ ${[["trial","تجربة"],["active","مفعّل"],["pending_payment","بانتظار دفع"],["expired","منتهي"],["deactivated","موقوف"]].map(x=>`<option value="${x[0]}" ${p.status===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></div>
+ <div><label>الباقة</label><select name="plan">${PLANS.map(x=>`<option ${p.plan===x.name?"selected":""}>${x.name}</option>`).join("")}</select></div></div>
+ <div class="row"><div><label>الدورة</label><select name="cycle"><option value="monthly" ${p.billing_cycle==="monthly"?"selected":""}>شهري</option><option value="yearly" ${p.billing_cycle==="yearly"?"selected":""}>سنوي</option></select></div>
+ <div><label>السعر</label><input name="price" type="number" min="0" value="${Number(p.price||0)}"></div></div>
+ <div class="row"><div><label>طريقة الدفع</label><select name="payment"><option value="">—</option>${PAYMENTS.map(x=>`<option ${p.payment_method===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div><label>انتهاء التجربة</label><input name="trialEnd" type="date" value="${inputDate(p.trial_ends_at)}"></div></div>
+ <label>انتهاء الاشتراك</label><input name="subEnd" type="date" value="${inputDate(p.subscription_ends_at)}">
+ <label>ملاحظات الأدمن</label><textarea name="notes">${esc(p.admin_notes||"")}</textarea>
+ <div class="flex"><button class="btn primary">حفظ التحكم</button>
+ <button type="button" class="btn green" onclick="quickAdmin('${p.id}','activate')">تفعيل</button>
+ <button type="button" class="btn" onclick="quickAdmin('${p.id}','renewMonth')">تجديد شهر</button>
+ <button type="button" class="btn" onclick="quickAdmin('${p.id}','renewYear')">تجديد سنة</button>
+ <button type="button" class="btn" onclick="quickAdmin('${p.id}','extendTrial')">تمديد تجربة 7 أيام</button>
+ <button type="button" class="btn red" onclick="quickAdmin('${p.id}','deactivate')">إيقاف</button></div></form>
+ <h3>القنوات والربط</h3><div class="list">
+ ${["whatsapp","messenger","instagram","comments"].map(channel=>{
+  const c=ch.find(x=>x.channel===channel);
+  return `<div class="item flex between"><b>${CHANNELS[channel]}</b><select style="width:auto" onchange="setChannel('${p.id}','${channel}',this.value)">
+  ${[["not_requested","لسه ما طلبش"],["pending","طلب وصل"],["linked","مربوطة"],["disconnected","مفصولة"]].map(x=>`<option value="${x[0]}" ${(c?.status||"not_requested")===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></div>`;}).join("")}
+ </div>
+ <div class="kpis" style="margin-top:18px">
+ <div class="card kpi"><span class="muted">رسايل حقيقية</span><b>${msgs.length}</b></div>
+ <div class="card kpi"><span class="muted">تعليقات حقيقية</span><b>${cms.length}</b></div>
+ <div class="card kpi"><span class="muted">عملاؤه</span><b>${w.customers.length}</b></div>
+ <div class="card kpi"><span class="muted">طلباته</span><b>${w.orders.length}</b><span>${money(w.orders.reduce((s,o)=>s+Number(o.total||0),0))}</span></div>
+ <div class="card kpi"><span class="muted">حملاته</span><b>${w.campaigns.length}</b></div></div>
+ <h3>بيانات العميل</h3>
+ <p><b>العملاء:</b> ${w.customers.map(c=>esc(c.name)+" "+esc(c.phone||"")).join("، ")||"مفيش"}</p>
+ <p><b>الطلبات:</b> ${w.orders.map(o=>esc(o.customer)+" "+money(o.total)).join("، ")||"مفيش"}</p>
+ <p><b>الحملات:</b> ${w.campaigns.map(c=>esc(c.name)).join("، ")||"مفيش"}</p>
+ <p><b>إعدادات الذكاء:</b> ${esc(JSON.stringify(w.settings||{}))}</p>
+ <p><b>قاعدة المعرفة:</b> ${w.knowledge.map(k=>esc(k.title)+": "+esc(k.body)).join("، ")||"مفيش"}</p>
+ <p><b>المدفوعات:</b> ${pays.map(x=>money(x.amount)+" "+esc(x.method||"")+" "+esc(x.status)).join("، ")||"مفيش"}</p>
+ <h3>نشاط العميل</h3><div class="list">${acts.slice(0,20).map(a=>`<div class="item">${esc(a.action)}<br><small class="muted">${new Date(a.created_at).toLocaleString("ar-EG")}</small></div>`).join("")||"مفيش"}</div>
+ </section>`;
+}
+async function refreshAdmin(){await loadMe();renderAdmin();toast("اتحدثت البيانات من السيرفر");}
+async function callAdminUpdate(p,changes){
+ const v={status:p.status,plan:p.plan,cycle:p.billing_cycle,price:p.price,payment:p.payment_method,trialEnd:p.trial_ends_at,subEnd:p.subscription_ends_at,notes:p.admin_notes,...changes};
+ const {error}=await sb.rpc("admin_update_client",{p_client_id:p.id,p_status:v.status,p_plan:v.plan,p_billing_cycle:v.cycle,p_price:Number(v.price||0),p_payment_method:v.payment||null,p_trial_ends_at:v.trialEnd||null,p_subscription_ends_at:v.subEnd||null,p_admin_notes:v.notes||""});
+ if(error){toast(error.message);return false;}
+ await loadMe();renderAdmin();toast("اتحفظ ووصل للعميل");return true;
+}
+async function saveAdminClient(e,id){
+ e.preventDefault();const p=admin.profiles.find(x=>x.id===id);const f=new FormData(e.target);
+ await callAdminUpdate(p,{status:f.get("status"),plan:f.get("plan"),cycle:f.get("cycle"),price:f.get("price"),payment:f.get("payment"),
+ trialEnd:f.get("trialEnd")?new Date(f.get("trialEnd")).toISOString():null,
+ subEnd:f.get("subEnd")?new Date(f.get("subEnd")).toISOString():null,notes:f.get("notes")});
+}
+async function quickAdmin(id,action){
+ const p=admin.profiles.find(x=>x.id===id);const now=new Date();
+ const base=p.subscription_ends_at&&new Date(p.subscription_ends_at)>now?new Date(p.subscription_ends_at):now;
+ if(action==="activate")await callAdminUpdate(p,{status:"active",subEnd:p.subscription_ends_at||new Date(now.getTime()+30*86400000).toISOString()});
+ if(action==="renewMonth")await callAdminUpdate(p,{status:"active",cycle:"monthly",subEnd:new Date(base.getTime()+30*86400000).toISOString()});
+ if(action==="renewYear")await callAdminUpdate(p,{status:"active",cycle:"yearly",subEnd:new Date(base.getTime()+365*86400000).toISOString()});
+ if(action==="extendTrial")await callAdminUpdate(p,{status:"trial",trialEnd:new Date(now.getTime()+7*86400000).toISOString()});
+ if(action==="deactivate")await callAdminUpdate(p,{status:"deactivated"});
+}
+async function setChannel(clientId,channel,status){
+ const {error}=await sb.rpc("admin_set_channel_status",{p_client_id:clientId,p_channel:channel,p_status:status,p_notes:""});
+ if(error){toast(error.message);return;}
+ await loadMe();renderAdmin();toast("حالة القناة اتحدثت عند العميل");
+}
+async function deleteClient(id){
+ if(!confirm("متأكد تحذف العميل وحسابه وكل بياناته؟"))return;
+ const {error}=await sb.rpc("admin_delete_client",{p_client_id:id});
+ if(error){toast(error.message);return;}
+ adminSelected=null;await loadMe();renderAdmin();toast("العميل اتحذف");
+}
+function exportClients(){
+ const rows=[["name","business","email","phone","type","status","plan","cycle","price","trial_end","subscription_end","created"]];
+ admin.profiles.filter(p=>p.role==="client").forEach(p=>rows.push([p.name,p.business_name,p.email,p.phone,p.business_type,statusInfo(p).key,p.plan,p.billing_cycle,p.price,p.trial_ends_at,p.subscription_ends_at,p.created_at]));
+ const csv=rows.map(r=>r.map(x=>`"${String(x??"").replaceAll('"','""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="wassal-clients.csv";a.click();
+}
+renderRoute();
+(async()=>{await loadMe();renderRoute();})();
 </script>
 </body>
 </html>
